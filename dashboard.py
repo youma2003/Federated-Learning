@@ -1,4 +1,4 @@
-﻿"""Tableau de bord de démonstration :  streamlit run dashboard.py
+"""Tableau de bord de démonstration :  streamlit run dashboard.py
 
 Pages : présentation, résultats, réputation, blockchain, simulation en direct, prédictions.
 """
@@ -22,7 +22,9 @@ from fl_its.signs import SIGN_NAMES_FR
 ROOT = Path(__file__).resolve().parent
 R = ROOT / "results"
 RR = R / "research"
-ACCENT, RED, GREY = "#2f6fd6", "#d64545", "#a8a8a8"
+ACCENT, RED, GREY = "#4f46e5", "#e11d48", "#94a3b8"
+INK, MUTED, GRID = "#0f172a", "#64748b", "#eef2f7"
+AGG_COLORS = ["#cbd5e1", "#94a3b8", "#64748b", "#0ea5e9", "#f59e0b", ACCENT]
 AGG_FR = {"fedavg": "FedAvg", "median": "Médiane", "trimmed_mean": "Moyenne tronquée", "krum": "Krum",
           "fltrust": "FLTrust", "reputation": "Réputation (proposée)"}
 ATTACK_FR = {"label_flip": "Retournement d'étiquettes (y → 42 − y)", "targeted": "Ciblée : Limitation 30 → Limitation 80",
@@ -31,6 +33,114 @@ SCEN_FR = {"clean": "Sans attaque", "lf10": "Retournement 10 %", "lf20": "Retour
            "lf40": "Retournement 40 %", "tg30": "Ciblée 30→80, 30 %", "nz20": "Bruit aléatoire 20 %", "sl30": "Dormante 30 %"}
 
 st.set_page_config(page_title="FL + blockchain · panneaux", layout="wide", page_icon="🚦")
+
+# ---------------------------------------------------------------- style
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+html, body, [class*="css"], .stMarkdown, .stText, button, input, select, textarea { font-family: 'Inter', sans-serif; }
+code, pre, .mono { font-family: 'JetBrains Mono', monospace !important; }
+.block-container { padding-top: 2rem; padding-bottom: 4rem; max-width: 1400px; }
+header[data-testid="stHeader"] { background: transparent; }
+h1, h2, h3, h4 { letter-spacing: -0.02em; color: #0f172a; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-radius: 20px; padding: 28px 32px; margin-bottom: 1.6rem;
+  background: radial-gradient(circle at 85% 20%, rgba(99,102,241,.55), transparent 45%),
+              radial-gradient(circle at 10% 110%, rgba(14,165,233,.45), transparent 50%),
+              linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  color: #fff; box-shadow: 0 12px 32px -12px rgba(30,27,75,.45); }
+.hero .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 600; color: #a5b4fc; }
+.hero h1 { color: #fff; font-size: 2rem; font-weight: 800; margin: .25rem 0 .35rem 0; padding: 0; }
+.hero p { color: #cbd5e1; margin: 0; font-size: 1rem; max-width: 820px; }
+
+/* section titles */
+.section { display: flex; align-items: center; gap: .6rem; margin: 1.8rem 0 .6rem 0; }
+.section .bar { width: 4px; height: 22px; border-radius: 4px; background: linear-gradient(#6366f1, #0ea5e9); }
+.section h3 { font-size: 1.12rem; font-weight: 700; margin: 0; padding: 0; }
+.section-cap { color: #64748b; font-size: .88rem; margin: -.3rem 0 .6rem 1rem; }
+
+/* metric cards */
+div[data-testid="stMetric"] { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -16px rgba(15,23,42,.18); transition: transform .15s, box-shadow .15s; }
+div[data-testid="stMetric"]:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(79,70,229,.35); }
+div[data-testid="stMetricLabel"] p { color: #64748b; font-size: .82rem; font-weight: 500; }
+div[data-testid="stMetricValue"] { font-weight: 750; color: #0f172a; font-size: 1.9rem; }
+
+/* bordered containers / charts */
+div[data-testid="stVerticalBlockBorderWrapper"] { background: #fff; border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -18px rgba(15,23,42,.2); }
+div[data-testid="stPlotlyChart"] { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 10px 6px 4px 6px;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -18px rgba(15,23,42,.2); }
+div[data-testid="stExpander"] details { background: #fff; border-radius: 14px; }
+div[data-testid="stDataFrame"] { border-radius: 12px; overflow: hidden; }
+.stButton > button { border-radius: 10px; font-weight: 600; padding: .5rem 1.1rem; transition: all .15s; }
+.stButton > button[kind="primary"] { background: linear-gradient(135deg, #6366f1, #4f46e5); border: none;
+  box-shadow: 0 6px 16px -6px rgba(79,70,229,.6); }
+.stButton > button:hover { transform: translateY(-1px); }
+div[data-testid="stImage"] img { border-radius: 10px; box-shadow: 0 4px 12px -6px rgba(15,23,42,.35); }
+
+/* sidebar */
+section[data-testid="stSidebar"] { border-right: none; }
+section[data-testid="stSidebar"] .brand { display: flex; gap: .7rem; align-items: center; padding: .2rem 0 1.2rem 0; }
+section[data-testid="stSidebar"] .brand .logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #6366f1, #0ea5e9); font-size: 1.3rem; }
+section[data-testid="stSidebar"] .brand b { color: #fff; font-size: 1rem; display: block; line-height: 1.2; }
+section[data-testid="stSidebar"] .brand span { color: #94a3b8; font-size: .75rem; }
+section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 4px; }
+section[data-testid="stSidebar"] div[role="radiogroup"] > label { padding: .55rem .75rem; border-radius: 10px; width: 100%;
+  transition: background .15s; margin: 0; }
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover { background: rgba(148,163,184,.12); }
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) { background: linear-gradient(90deg, rgba(99,102,241,.35), rgba(99,102,241,.08)); }
+section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child { display: none; }
+section[data-testid="stSidebar"] div[role="radiogroup"] p { font-size: .93rem; font-weight: 500; color: #e2e8f0; }
+.side-stat { background: #1e293b; border-radius: 12px; padding: 12px 14px; margin-top: .4rem; }
+.side-stat b { color: #fff; font-size: 1.25rem; } .side-stat span { color: #94a3b8; font-size: .78rem; display: block; }
+
+/* badges & chain */
+.badge { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .9rem; border-radius: 999px; font-weight: 600; font-size: .88rem; }
+.badge.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.badge.ko { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+.chain { display: flex; align-items: center; gap: 0; overflow-x: auto; padding: 8px 2px 16px 2px; }
+.blk { flex: 0 0 auto; min-width: 128px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px;
+  box-shadow: 0 6px 18px -14px rgba(15,23,42,.4); }
+.blk .n { font-size: .7rem; font-weight: 700; color: #6366f1; text-transform: uppercase; letter-spacing: .08em; }
+.blk .acc { font-size: 1.15rem; font-weight: 750; color: #0f172a; }
+.blk .h { font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: #94a3b8; }
+.blk.genesis { background: linear-gradient(135deg, #eef2ff, #e0f2fe); }
+.blk .ex { font-size: .68rem; color: #e11d48; font-weight: 600; }
+.link { flex: 0 0 22px; height: 2px; background: linear-gradient(90deg, #a5b4fc, #7dd3fc); }
+.sign-card { text-align: center; font-size: .72rem; color: #475569; line-height: 1.2; }
+</style>
+""", unsafe_allow_html=True)
+
+
+def hero(eyebrow, title, subtitle=""):
+    st.markdown(f'<div class="hero"><div class="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{subtitle}</p></div>',
+                unsafe_allow_html=True)
+
+
+def section(title, caption=None):
+    st.markdown(f'<div class="section"><div class="bar"></div><h3>{title}</h3></div>'
+                + (f'<div class="section-cap">{caption}</div>' if caption else ""), unsafe_allow_html=True)
+
+
+def style(fig, height=None):
+    fig.update_layout(template="plotly_white", font=dict(family="Inter, sans-serif", color=INK, size=13),
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      margin=dict(t=fig.layout.margin.t if fig.layout.margin.t is not None else 20, l=10, r=10, b=10),
+                      legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, title=None, font=dict(size=12)),
+                      hoverlabel=dict(bgcolor="#0f172a", font_color="#fff", bordercolor="#0f172a"),
+                      title_font=dict(size=15, color=INK))
+    fig.update_xaxes(gridcolor=GRID, zeroline=False, linecolor="#e2e8f0", tickfont=dict(color=MUTED))
+    fig.update_yaxes(gridcolor=GRID, zeroline=False, linecolor="#e2e8f0", tickfont=dict(color=MUTED))
+    if height:
+        fig.update_layout(height=height)
+    return fig
+
+
+def show(fig, target=st, **kw):
+    target.plotly_chart(style(fig), width="stretch", theme=None, **kw)
 
 
 # ---------------------------------------------------------------- data
@@ -70,17 +180,23 @@ def mean_std(S, name, key):
 
 runs, S = load_runs(), load_summary()
 
-page = st.sidebar.radio("Navigation", ["Présentation", "Résultats", "Réputation des véhicules", "Blockchain",
-                                       "Simulation en direct", "Prédictions"])
-st.sidebar.markdown("---")
-st.sidebar.caption(f"{sum(len(v) for v in runs.values())} exécutions chargées · {len(runs)} configurations")
+PAGES = {"Présentation": ":material/home:", "Résultats": ":material/bar_chart:",
+         "Réputation des véhicules": ":material/directions_car:", "Blockchain": ":material/link:",
+         "Simulation en direct": ":material/play_circle:", "Prédictions": ":material/traffic:"}
+st.sidebar.markdown('<div class="brand"><div class="logo">🚦</div><div><b>FL · Blockchain</b>'
+                    '<span>Panneaux de signalisation</span></div></div>', unsafe_allow_html=True)
+page = st.sidebar.radio("Navigation", list(PAGES), format_func=lambda p: f"{PAGES[p]}  {p}",
+                        label_visibility="collapsed")
+st.sidebar.markdown(f'<div style="height:1.2rem"></div>'
+                    f'<div class="side-stat"><b>{sum(len(v) for v in runs.values())}</b><span>exécutions chargées</span></div>'
+                    f'<div class="side-stat"><b>{len(runs)}</b><span>configurations</span></div>', unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- 1. présentation
 if page == "Présentation":
-    st.title("Apprentissage fédéré sécurisé par blockchain")
-    st.subheader("Reconnaissance des panneaux de signalisation · agrégation pondérée par la réputation")
-    c1, c2 = st.columns([3, 2])
-    with c1:
+    hero("Recherche · Systèmes de transport intelligents", "Apprentissage fédéré sécurisé par blockchain",
+         "Reconnaissance des panneaux de signalisation · agrégation pondérée par la réputation des véhicules")
+    c1, c2 = st.columns([3, 2], gap="large")
+    with c1.container(border=True):
         st.markdown("""
 **Problème.** Les véhicules entraînent ensemble un modèle de reconnaissance de panneaux sans partager leurs images
 (apprentissage fédéré). Un véhicule malveillant peut empoisonner le modèle en **retournant ses étiquettes**.
@@ -94,15 +210,15 @@ La médiane et la moyenne tronquée écartent les mises à jour *aberrantes*, ma
 4. Le poids d'agrégation d'un véhicule est proportionnel à **n·R^γ·s** (s = score du tour), et il est exclu si **R < θ**.
 5. Scores, réputations et poids sont écrits dans un **bloc** que chaque RSU recalcule avant de voter.
 """)
-    with c2:
+    with c2.container(border=True):
         st.graphviz_chart("""
-digraph G { rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#888", fontname="Helvetica", fontsize=11];
-  edge [color="#888", fontname="Helvetica", fontsize=9];
+digraph G { rankdir=TB; bgcolor="transparent"; node [shape=box, style="rounded,filled", fillcolor="#f1f5f9", color="#cbd5e1", fontcolor="#0f172a", fontname="Helvetica", fontsize=11, penwidth=1.2];
+  edge [color="#94a3b8", fontcolor="#64748b", fontname="Helvetica", fontsize=9, penwidth=1.3];
   V [label="Véhicules 1..K\\nentraînement local\\n(images privées)"];
-  subgraph cluster_rsu { label="Consortium de RSU"; style="rounded"; color="#aaa"; fontname="Helvetica";
+  subgraph cluster_rsu { label="Consortium de RSU"; style="rounded,dashed"; color="#a5b4fc"; fontcolor="#4f46e5"; fontname="Helvetica";
     R1 [label="RSU 1\\nscore q"]; R2 [label="RSU 2\\nscore q"]; R3 [label="RSU 3\\nscore q"]; }
-  A [label="Médiane des scores → réputation R\\npoids ω ∝ n·R^γ·s · 1[R ≥ θ]\\nagrégation w(t+1)", fillcolor="#dfe9fb", color="#2f6fd6"];
-  B [label="Bloc t\\nempreintes · scores · R · ω · hash(w)\\nvote des RSU", fillcolor="#dfe9fb", color="#2f6fd6"];
+  A [label="Médiane des scores → réputation R\\npoids ω ∝ n·R^γ·s · 1[R ≥ θ]\\nagrégation w(t+1)", fillcolor="#e0e7ff", color="#6366f1"];
+  B [label="Bloc t\\nempreintes · scores · R · ω · hash(w)\\nvote des RSU", fillcolor="#e0f2fe", color="#0ea5e9"];
   V -> R1 [label="Δk"]; V -> R2; V -> R3; R1 -> A; R2 -> A; R3 -> A; A -> B; B -> V [label="w(t+1)", constraint=false];
 }""")
 
@@ -119,7 +235,7 @@ digraph G { rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#f4f
         col.metric(label, f"{m * 100:.1f} %", delta)
 
     if S:
-        st.markdown("#### Résultats clés (précision finale, moyenne sur 3 graines)")
+        section("Résultats clés", "Précision finale, moyenne sur 3 graines")
         a, b, c, d = st.columns(4)
         metric(a, "Retournement 30 %, IID · réputation", "lf30_iid_reputation", ref="lf30_iid_fedavg")
         metric(b, "Retournement 30 %, non-IID · réputation", "lf30_noniid_reputation", ref="lf30_noniid_fedavg")
@@ -131,18 +247,19 @@ digraph G { rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#f4f
     else:
         st.info("Aucun résultat de recherche : lancez `python run_research.py --workers 4` puis `python run_research.py --report`.")
 
-    st.markdown("#### Données : GTSRB (43 classes)")
+    section("Données : GTSRB", "43 classes de panneaux — un exemple sur trois")
     x, y = test_split()
     idx = [int(torch.where(y == c)[0][0]) for c in range(0, 43, 3)]
     imgs = ((x[idx] * STD + MEAN).clamp(0, 1).permute(0, 2, 3, 1).numpy())
-    cols = st.columns(len(idx))
-    for c, i, im in zip(cols, idx, imgs):
-        c.image(im, width=64)
-        c.caption(SIGN_NAMES_FR[int(y[i])])
+    with st.container(border=True):
+        cols = st.columns(len(idx))
+        for c, i, im in zip(cols, idx, imgs):
+            c.image(im, width="stretch")
+            c.markdown(f'<div class="sign-card">{SIGN_NAMES_FR[int(y[i])]}</div>', unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- 2. résultats
 elif page == "Résultats":
-    st.title("Résultats expérimentaux")
+    hero("Évaluation", "Résultats expérimentaux", "Comparaison des méthodes d'agrégation sous différentes attaques et répartitions des données")
     if not S:
         st.warning("Lancez d'abord les expériences et `python run_research.py --report`.")
         st.stop()
@@ -159,20 +276,22 @@ elif page == "Résultats":
                      "graines": v["n_seeds"], "_agg": agg, "_scen": scen, "_part": part})
     df = pd.DataFrame(rows)
 
-    st.markdown("#### Précision finale par scénario")
+    section("Précision finale par scénario")
     part_sel = st.radio("Données", ["IID", "non-IID (α = 0,3)"], horizontal=True)
     d = df[df["données"] == part_sel]
     order = [SCEN_FR[k] for k in SCEN_FR if SCEN_FR[k] in set(d["scénario"])]
     fig = px.bar(d, x="scénario", y="précision (%)", color="agrégation", barmode="group", error_y="écart-type",
                  category_orders={"scénario": order, "agrégation": list(AGG_FR.values())},
-                 color_discrete_map={AGG_FR[a]: c for a, c in zip(AGG_FR, ["#cfcfcf", "#b5b5b5", "#9b9b9b", "#818181", "#5f5f5f", ACCENT])})
-    fig.update_layout(yaxis_range=[0, 100], height=430, legend_title=None, margin=dict(t=10))
-    st.plotly_chart(fig, width="stretch")
+                 color_discrete_map={AGG_FR[a]: c for a, c in zip(AGG_FR, AGG_COLORS)})
+    fig.update_traces(marker_line_width=0)
+    fig.update_layout(yaxis_range=[0, 100], height=440, bargap=0.25, bargroupgap=0.08)
+    show(fig)
 
-    st.markdown("#### Courbes d'apprentissage (moyenne ± écart-type)")
+    section("Courbes d'apprentissage", "Moyenne ± écart-type sur les graines")
     scen_names = sorted({(r["_scen"], r["_part"]) for r in rows}, key=lambda t: (list(SCEN_FR).index(t[0]) if t[0] in SCEN_FR else 99, t[1]))
-    pick = st.selectbox("Scénario", scen_names, format_func=lambda t: f"{SCEN_FR.get(t[0], t[0])} · {'IID' if t[1] == 'iid' else 'non-IID'}")
-    metric_key = st.radio("Mesure", ["accuracy", "asr_30_to_80"], horizontal=True,
+    cs1, cs2 = st.columns([2, 1])
+    pick = cs1.selectbox("Scénario", scen_names, format_func=lambda t: f"{SCEN_FR.get(t[0], t[0])} · {'IID' if t[1] == 'iid' else 'non-IID'}")
+    metric_key = cs2.radio("Mesure", ["accuracy", "asr_30_to_80"], horizontal=True,
                           format_func=lambda k: "Précision" if k == "accuracy" else "Taux de réussite 30 → 80")
     fig = go.Figure()
     for a in AGG_FR:
@@ -181,13 +300,15 @@ elif page == "Résultats":
             continue
         Y = np.array([h[metric_key] for h in hs]) * 100
         x = hs[0]["round"]
-        col = ACCENT if a == "reputation" else None
-        fig.add_trace(go.Scatter(x=x, y=Y.mean(0), name=AGG_FR[a], line=dict(width=4 if a == "reputation" else 2, color=col),
+        col = dict(zip(AGG_FR, AGG_COLORS))[a]
+        fig.add_trace(go.Scatter(x=x, y=Y.mean(0), name=AGG_FR[a], mode="lines+markers",
+                                 marker=dict(size=6 if a == "reputation" else 4),
+                                 line=dict(width=4 if a == "reputation" else 2, color=col, shape="spline"),
                                  error_y=dict(type="data", array=Y.std(0), visible=len(hs) > 1, thickness=1)))
-    fig.update_layout(xaxis_title="Tour de FL", yaxis_title="%", height=420, margin=dict(t=10))
-    st.plotly_chart(fig, width="stretch")
+    fig.update_layout(xaxis_title="Tour de FL", yaxis_title="%", height=420, hovermode="x unified")
+    show(fig)
 
-    st.markdown("#### Proportion d'attaquants (retournement, IID)")
+    section("Robustesse à la proportion d'attaquants", "Retournement d'étiquettes, données IID")
     sw = []
     for a in ["fedavg", "median", "fltrust", "reputation"]:
         for k, pre in [(0, "clean"), (10, "lf10"), (20, "lf20"), (30, "lf30"), (40, "lf40")]:
@@ -196,9 +317,10 @@ elif page == "Résultats":
                 sw.append({"attaquants (%)": k, "précision (%)": m * 100, "agrégation": AGG_FR[a]})
     if sw:
         fig = px.line(pd.DataFrame(sw), x="attaquants (%)", y="précision (%)", color="agrégation", markers=True,
-                      color_discrete_map={AGG_FR["reputation"]: ACCENT})
-        fig.update_layout(height=380, margin=dict(t=10), legend_title=None)
-        st.plotly_chart(fig, width="stretch")
+                      color_discrete_map=dict(zip(AGG_FR.values(), AGG_COLORS)))
+        fig.update_traces(line=dict(width=3), marker=dict(size=9, line=dict(width=2, color="#fff")))
+        fig.update_layout(height=380, hovermode="x unified")
+        show(fig)
 
     with st.expander("Tableau complet"):
         st.dataframe(df.drop(columns=[c for c in df if c.startswith("_")]).round(2), width="stretch", hide_index=True)
@@ -216,7 +338,7 @@ elif page == "Résultats":
 
 # ---------------------------------------------------------------- 3. réputation
 elif page == "Réputation des véhicules":
-    st.title("Réputation des véhicules au fil des tours")
+    hero("Confiance", "Réputation des véhicules", "Évolution de la réputation et des poids d'agrégation au fil des tours")
     rep_names = sorted(n for n in runs if parse(n)[2] == "reputation")
     if not rep_names:
         st.warning("Aucune exécution avec la méthode de réputation.")
@@ -240,16 +362,20 @@ elif page == "Réputation des véhicules":
     dl = pd.DataFrame(long)
     fig = px.line(dl, x="tour", y="réputation", color="véhicule", line_dash="rôle",
                   color_discrete_map={v: (RED if v in mal else ACCENT) for v in vehicles})
-    fig.add_hline(y=cfg["rep"]["theta"], line_dash="dot", annotation_text="seuil d'exclusion θ")
-    fig.update_layout(yaxis_range=[0, 1], height=420, margin=dict(t=10))
-    st.plotly_chart(fig, width="stretch")
+    fig.add_hline(y=cfg["rep"]["theta"], line_dash="dot", line_color=RED, annotation_text="seuil d'exclusion θ",
+                  annotation_font_color=RED)
+    fig.update_traces(line=dict(width=2.5))
+    fig.update_layout(yaxis_range=[0, 1], height=420, legend=dict(font=dict(size=10)))
+    show(fig)
 
-    st.markdown("#### Poids d'agrégation de chaque véhicule (part du modèle global)")
+    section("Poids d'agrégation de chaque véhicule", "Part du modèle global — ⚠ = attaquant")
     piv = dl.pivot(index="véhicule", columns="tour", values="poids").loc[vehicles]
     piv.index = [f"{v} {'⚠' if v in mal else ''}" for v in piv.index]
-    fig = px.imshow(piv * 100, aspect="auto", color_continuous_scale="Blues", labels=dict(color="poids (%)"))
-    fig.update_layout(height=360, margin=dict(t=10))
-    st.plotly_chart(fig, width="stretch")
+    fig = px.imshow(piv * 100, aspect="auto", color_continuous_scale=["#f8fafc", "#c7d2fe", "#6366f1", "#312e81"],
+                    labels=dict(color="poids (%)"))
+    fig.update_traces(xgap=2, ygap=2)
+    fig.update_layout(height=380)
+    show(fig)
 
     a, b, c = st.columns(3)
     exc = [set(e or []) for e in h["excluded"]]
@@ -263,22 +389,24 @@ elif page == "Réputation des véhicules":
 
     lp = RR / "ledgers" / f"{name}.json"
     if lp.exists() and seed == 0:
-        st.markdown("#### Scores des trois RSU pour un tour donné (lus dans la blockchain)")
+        section("Scores des trois RSU pour un tour donné", "Valeurs lues directement dans la blockchain")
         led = Ledger.from_json(lp)
         t = st.slider("Tour", 1, len(led.chain) - 1, 1)
         info = led.chain[t].reputation
         rows = [{"véhicule": v, "RSU": f"RSU-{j}", "score q": q} for v in vehicles for j, q in enumerate(info["scores"][v])]
         fig = px.bar(pd.DataFrame(rows), x="véhicule", y="score q", color="RSU", barmode="group",
-                     color_discrete_sequence=["#9ab6e8", "#5b8ee0", "#2f6fd6"])
+                     color_discrete_sequence=["#c7d2fe", "#818cf8", "#4f46e5"])
         for v in vehicles:
             if v in mal:
                 fig.add_annotation(x=v, y=1.05, text="attaquant", showarrow=False, font=dict(color=RED, size=10))
-        fig.update_layout(yaxis_range=[0, 1.12], height=360, margin=dict(t=10))
-        st.plotly_chart(fig, width="stretch")
+        fig.update_traces(marker_line_width=0)
+        fig.update_layout(yaxis_range=[0, 1.12], height=360)
+        show(fig)
 
 # ---------------------------------------------------------------- 4. blockchain
 elif page == "Blockchain":
-    st.title("Registre blockchain des tours de FL")
+    hero("Traçabilité", "Registre blockchain des tours de FL",
+         "Un bloc par tour : empreintes des mises à jour, scores, réputations, poids et votes des RSU")
     ledgers = sorted((RR / "ledgers").glob("*.json")) or sorted(R.glob("ledger_*.json"))
     if not ledgers:
         st.warning("Aucun registre.")
@@ -287,7 +415,27 @@ elif page == "Blockchain":
     lp = st.selectbox("Registre", ledgers, index=default, format_func=lambda p: p.stem.replace("ledger_", ""))
     led = Ledger.from_json(lp)
     ok, msg = led.verify()
-    (st.success if ok else st.error)("Vérification de la chaîne : " + msg)
+    st.markdown(f'<span class="badge {"ok" if ok else "ko"}">{"✔" if ok else "✖"} Vérification de la chaîne : {msg}</span>',
+                unsafe_allow_html=True)
+    st.markdown("")
+    k1, k2, k3, k4 = st.columns(4)
+    accs = [b.accuracy for b in led.chain[1:] if b.accuracy is not None]
+    k1.metric("Blocs", len(led.chain))
+    k2.metric("Précision finale", f"{accs[-1] * 100:.1f} %" if accs else "—")
+    k3.metric("Validateurs", len(led.chain[-1].validators))
+    k4.metric("Agrégation", AGG_FR.get(led.chain[-1].aggregation, led.chain[-1].aggregation or "—"))
+
+    section("Chaîne de blocs", "Chaque bloc référence l'empreinte du précédent")
+    cells = []
+    for b in led.chain:
+        exc = (b.reputation or {}).get("excluded") or []
+        acc = "genèse" if b.index == 0 else f"{(b.accuracy or 0) * 100:.1f} %"
+        cells.append(f'<div class="blk{" genesis" if b.index == 0 else ""}"><div class="n">Bloc {b.index}</div>'
+                     f'<div class="acc">{acc}</div><div class="h">#{b.hash[:10]}</div>'
+                     + (f'<div class="ex">{len(exc)} exclu(s)</div>' if exc else "") + "</div>")
+    st.markdown('<div class="chain">' + '<div class="link"></div>'.join(cells) + "</div>", unsafe_allow_html=True)
+
+    section("Détail des blocs")
     st.dataframe(pd.DataFrame([{"bloc": b.index, "tour": b.round, "précision": b.accuracy, "agrégation": b.aggregation,
                                 "exclus": ", ".join(b.reputation.get("excluded", [])) if b.reputation else "",
                                 "validateurs": ", ".join(b.validators), "nonce": b.nonce,
@@ -297,7 +445,7 @@ elif page == "Blockchain":
     with st.expander(f"Bloc {bi} (JSON)"):
         st.json(led.chain[bi].__dict__)
 
-    st.markdown("### Démonstration 1 : réécrire l'historique")
+    section("Démonstration 1 : réécrire l'historique", "Modifier un bloc casse le chaînage des empreintes")
     c1, c2 = st.columns(2)
     tb = c1.number_input("Bloc à falsifier", 1, len(led.chain) - 1, 3, key="tb")
     fake = c2.slider("Fausse précision à écrire", 0.0, 1.0, 0.99)
@@ -310,7 +458,7 @@ elif page == "Blockchain":
 
     rep_blocks = [b for b in led.chain if b.reputation]
     if rep_blocks:
-        st.markdown("### Démonstration 2 : un agrégateur malhonnête gonfle le poids d'un attaquant")
+        section("Démonstration 2 : un agrégateur malhonnête gonfle le poids d'un attaquant")
         st.caption("Avant de voter, chaque RSU recalcule médianes, réputations et poids à partir du bloc précédent.")
         run = runs.get(lp.stem, {}).get(0)
         sizes = ({f"vehicle-{i}": n for i, n in enumerate(run["client_sizes"])} if run else None)
@@ -332,17 +480,18 @@ elif page == "Blockchain":
 # ---------------------------------------------------------------- 5. simulation
 elif page == "Simulation en direct":
     from fl_its.server import FLConfig, run_federated
-    st.title("Simulation en direct")
-    st.caption("Version réduite pour la démonstration : 10 000 images d'entraînement, 3 000 de test.")
-    c1, c2, c3 = st.columns(3)
+    hero("Démonstration", "Simulation en direct",
+         "Version réduite : 10 000 images d'entraînement, 3 000 de test. Configurez puis lancez l'entraînement fédéré.")
+    box = st.container(border=True)
+    c1, c2, c3 = box.columns(3)
     agg = c1.selectbox("Agrégation", list(AGG_FR), index=5, format_func=AGG_FR.get)
     attack = c2.selectbox("Attaque", list(ATTACK_FR), format_func=ATTACK_FR.get)
     n_mal = c3.slider("Véhicules malveillants (sur 10)", 0, 4, 3)
-    c4, c5, c6 = st.columns(3)
+    c4, c5, c6 = box.columns(3)
     part = c4.selectbox("Données", ["iid", "dirichlet"], format_func=lambda p: "IID" if p == "iid" else "non-IID (α = 0,3)")
     rounds = c5.slider("Tours", 3, 15, 12)
     gamma = c6.slider("Sévérité γ (réputation)", 0.0, 4.0, 2.0, 0.5)
-    if st.button("Lancer", type="primary"):
+    if box.button("Lancer la simulation", type="primary", icon=":material/play_arrow:"):
         @st.cache_resource
         def small_data():
             tr, te = load_gtsrb(max_train=10000, seed=0)
@@ -359,19 +508,20 @@ elif page == "Simulation en direct":
 
         def on_round(rnd, hist, info):
             prog.progress(rnd / rounds, text=f"Tour {rnd}/{rounds}")
-            f = go.Figure(go.Scatter(x=hist["round"], y=np.array(hist["accuracy"]) * 100, name="précision", line=dict(color=ACCENT, width=3)))
+            f = go.Figure(go.Scatter(x=hist["round"], y=np.array(hist["accuracy"]) * 100, name="précision", line=dict(color=ACCENT, width=3, shape="spline"),
+                                       fill="tozeroy", fillcolor="rgba(99,102,241,.12)"))
             f.add_trace(go.Scatter(x=hist["round"], y=np.array(hist["asr_30_to_80"]) * 100, name="30 → 80", line=dict(color=RED, dash="dot")))
-            f.update_layout(title="Précision du modèle global (%)", yaxis_range=[0, 100], height=340, margin=dict(t=40))
-            ph_acc.plotly_chart(f, width="stretch", key=f"acc{rnd}")
+            f.update_layout(title="Précision du modèle global (%)", yaxis_range=[0, 100], height=340, margin=dict(t=70))
+            show(f, ph_acc, key=f"acc{rnd}")
             mal = set(hist["malicious"])
             if hist["weights"][-1]:
                 w = hist["weights"][-1]
                 vs = sorted(w, key=lambda v: int(v.split("-")[1]))
                 y_ = [hist["reputation"][-1][v] for v in vs] if hist["reputation"][-1] else [w[v] for v in vs]
-                f2 = go.Figure(go.Bar(x=vs, y=y_, marker_color=[RED if v in mal else ACCENT for v in vs]))
+                f2 = go.Figure(go.Bar(x=vs, y=y_, marker_color=[RED if v in mal else ACCENT for v in vs], marker_line_width=0))
                 f2.update_layout(title="Réputation" if hist["reputation"][-1] else "Poids d'agrégation",
-                                 yaxis_range=[0, 1], height=340, margin=dict(t=40))
-                ph_rep.plotly_chart(f2, width="stretch", key=f"rep{rnd}")
+                                 yaxis_range=[0, 1], height=340, margin=dict(t=70))
+                show(f2, ph_rep, key=f"rep{rnd}")
 
         model, hist, ledger = run_federated(cfg, tr, te, log=lambda s: (logs.append(s), ph_log.code("\n".join(logs[-6:]))),
                                             on_round=on_round)
@@ -381,7 +531,7 @@ elif page == "Simulation en direct":
 
 # ---------------------------------------------------------------- 6. prédictions
 elif page == "Prédictions":
-    st.title("Prédictions des modèles finaux")
+    hero("Inférence", "Prédictions des modèles finaux", "Comparez deux modèles sur des panneaux tirés au hasard du jeu de test")
     models = sorted((RR / "models").glob("*.pt"))
     if not models:
         st.warning("Aucun modèle sauvegardé.")
@@ -403,7 +553,7 @@ elif page == "Prédictions":
         return m.eval()
 
     pool = torch.where(y == 1)[0] if only30 else torch.arange(len(y))
-    if st.button("Tirer 8 panneaux") or "pidx" not in st.session_state or st.session_state.get("pool") != only30:
+    if st.button("Tirer 8 panneaux", icon=":material/casino:") or "pidx" not in st.session_state or st.session_state.get("pool") != only30:
         st.session_state.pidx = pool[torch.randperm(len(pool))[:8]].tolist()
         st.session_state.pool = only30
     idx = st.session_state.pidx
