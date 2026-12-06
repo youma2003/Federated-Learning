@@ -1,0 +1,795 @@
+[
+  {
+    "index": 0,
+    "timestamp": 1795875848.2726166,
+    "round": -1,
+    "participants": [],
+    "update_hashes": {},
+    "global_model_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "accuracy": 0.0,
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "validators": [],
+    "nonce": 383,
+    "hash": "000799b63cc5b19b8063af3c709d599b8312a2c14ee829671b090ea944e1c95d"
+  },
+  {
+    "index": 1,
+    "timestamp": 1795875858.4119782,
+    "round": 1,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "1b83b8561a2409618b82ea4a0a79d5fcb9a4ee5e07ec466d18315234e75d7f60",
+      "vehicle-1": "7c3b658797f04a40c1ae6bc71b0a01b2349c4ee44e0a5e1990ca13995f869ec4",
+      "vehicle-2": "a33a09ac55ce8b12a9fd48894c5bbcbdd16576f49a7729ee96a222f547a404d1",
+      "vehicle-3": "f98129940bdc97bffa6926c0f071cd25bd2347556c86fd1720d057580314942e",
+      "vehicle-4": "c39e4c7f395b6494efb877ce3a922120d607e69a9d61396783543e1c92b02bde",
+      "vehicle-5": "da73c524da05fcab335055f543b6daeddf6f81e1adc1d36daafcce63a67fd0e6",
+      "vehicle-6": "f3b14d26843ec83dba1e6c18e8fd0a9cae437fe1b7459b544f88c643d012f463",
+      "vehicle-7": "2961295b96979e29892dccc933702cc183af92757acfa19468a8ce89ffef4a67",
+      "vehicle-8": "b9e0ce0a313fb31da425b962979080c25ee8569ef5ff16378812eaabf01cf328",
+      "vehicle-9": "fcca9674a431a1ef49f57d8646bad4cea08ab78a05370a28dc09809d40581901"
+    },
+    "global_model_hash": "523460cf29e56f4241d94822030d3a666a94cacd19d64e9b1573485d03c534db",
+    "accuracy": 0.1305,
+    "prev_hash": "000799b63cc5b19b8063af3c709d599b8312a2c14ee829671b090ea944e1c95d",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 3399,
+    "hash": "00090cb5545e0ced9acb9183ab9c4f5b15fad9df85cb90cb76048c3b0944d9db"
+  },
+  {
+    "index": 2,
+    "timestamp": 1795875868.5794587,
+    "round": 2,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "062023b847f1a11cb27d0de25ee595b03b2e143dd350249e3774521937477c74",
+      "vehicle-1": "4cdfd0a3b789fd2265a15742eb4fd50fb737a3bba2ecda6928f688a512745f1d",
+      "vehicle-2": "aeeaa886a4c9efb89a56b834a3d98cb024f143304557be69941dd1f97ad1637f",
+      "vehicle-3": "c78b57ab3ea9228630bb2628c10087ac2edb6b3384e621740eff3122fe752936",
+      "vehicle-4": "49a11bcfa9e23248e1016db083e54d6c984179638dadf200a6ae1dffaa0206f1",
+      "vehicle-5": "9b77da892f5bf98b409e3ebee7175557ff27f72c54e00c1203380c3b971392f6",
+      "vehicle-6": "76672ee6d6ed858f9ca65bee974b563541e90515defeacfe8a05cb273954f88f",
+      "vehicle-7": "7c8523f0d8986e276728dfb6c4ff504baa711d4a71b160adc634d24d9b571d5e",
+      "vehicle-8": "a2f37c8fbe36f5e00436042f2641492810d078f1b73d0fc0217f5fd441a67824",
+      "vehicle-9": "2499879e714caaa71a8610632b825e5d21e22e0f47308908ff4d2c5609086bff"
+    },
+    "global_model_hash": "978a8028fae7c1501a61c770d7f779addf56c251a6605e22a51b163a1f5ae3b7",
+    "accuracy": 0.3082,
+    "prev_hash": "00090cb5545e0ced9acb9183ab9c4f5b15fad9df85cb90cb76048c3b0944d9db",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 762,
+    "hash": "0002ffe0f2ef5609befeeb2634f1e50ca6c2fac008b6a2d78ba887a7d287d35b"
+  },
+  {
+    "index": 3,
+    "timestamp": 1795875878.8322244,
+    "round": 3,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "48da45baa6f987d89775875371f9ad0978d592caf14cf65f72162246606d5666",
+      "vehicle-1": "04fb7769d5c227147646cb4fe81464d1ea840ba985d35dcc87e31864c7cdf369",
+      "vehicle-2": "368c2918423751069263dccf762d214e2a6a9ee9ef8676af7fd3736191a54f65",
+      "vehicle-3": "90ea078c8fb173d509576716ef9fa327b1d4b2693b6b3ad7c26d173ee2f9d421",
+      "vehicle-4": "b3d53f03b244f0eec719ff2feadbb4958a9297f5f02f141e44a620cc6af1d91d",
+      "vehicle-5": "50897368d160b12c4b9d7ccbe51071868374419c4fc9625dff4ce17d0e22cf7e",
+      "vehicle-6": "7b35f027df50da831e00594a639f861781a55aa955c3cd501dd954f20da2cad9",
+      "vehicle-7": "1166cda714a62e705bce21ac534a138067542ed6d721c2edcd793849db39ea16",
+      "vehicle-8": "0cb0107582f6bc86e2734df5d4238f0e42febb0b4a7464f239654c2927d8702e",
+      "vehicle-9": "15f9d0107a72712260ea5e45d1ec1ae0b8e4afb0953085eb570ad8d1f633b7be"
+    },
+    "global_model_hash": "bcfd69e20297bcd8c4b1777624358b20f3e83267acc729b884fa5eabd7619a1d",
+    "accuracy": 0.3812,
+    "prev_hash": "0002ffe0f2ef5609befeeb2634f1e50ca6c2fac008b6a2d78ba887a7d287d35b",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 1597,
+    "hash": "000cfb29f1e4cfa831402e969a1f5b8f986c45e49f834b638fc8170251987650"
+  },
+  {
+    "index": 4,
+    "timestamp": 1795875889.188122,
+    "round": 4,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "007e138167d4f81d9db808a5f0a03ee40a88fdc09829a76943f0576f9745e889",
+      "vehicle-1": "3f037eb9ccbfaf171cc15576b275116f80f8932022c2e184fdb9bccd5050ad46",
+      "vehicle-2": "a140f5209596d4806fa3cc24d710a9bf94c759ab6af4f072d3d5cb182234ac66",
+      "vehicle-3": "ddfa786c17ff9ac3e0bde17f6e551c744337e8e89e9aad6ae5d3fc867af6d266",
+      "vehicle-4": "0538f9146fbdabd3387db9ff5ae35ef5256d4d189a4a49e21d228f0660f50061",
+      "vehicle-5": "1039750417aee1b77d60a49fc7e23e5d54883d4ac5c2072e4e587b6a98f010cb",
+      "vehicle-6": "453ec4f95e7de7397a4304b63717b86d6844af1170ad379f25c73302fb290eaf",
+      "vehicle-7": "72f34b2c1706eb97e3284fa697abe8bd0cd2714151dac20f9c38098a2b068096",
+      "vehicle-8": "0848c590073cf76394deb8186d030eaaa892f01e4a91f21ca0491a354f6e0b7f",
+      "vehicle-9": "82cbe354945ec82ad45d307dfb74c4035b27f6fa65ed306d612f878adefe5973"
+    },
+    "global_model_hash": "fa9fe7163d19b14a5e5e6069150a73bd23aad160be0e96b89dff1480a9c74483",
+    "accuracy": 0.4715,
+    "prev_hash": "000cfb29f1e4cfa831402e969a1f5b8f986c45e49f834b638fc8170251987650",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 6003,
+    "hash": "000c8f31fda57c841db85215610e4d1272a8de71aec07a51e28fc16d3ceecb00"
+  },
+  {
+    "index": 5,
+    "timestamp": 1795875899.3782575,
+    "round": 5,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "4e067144d53f14d56af5241a5ffb09b1c2ebe3b42ea8b7ee7b3f0f9dbe3dc0b2",
+      "vehicle-1": "719ba7a47791b0dffeaf40f90d1cfe0efa9db8fb8ab6dede59c0945cfbd9fb40",
+      "vehicle-2": "6ecfe9bae995c9800f486f1a818a4fd13ebef216e0b4239476e5fc9949d0fab1",
+      "vehicle-3": "0b4f4e13d72c72627700c31948eadb9c6a5ef59ca330c015d2f32513dc259d26",
+      "vehicle-4": "ac3aa496072ef8c7cbd131e83920d43f79335f3cc103ccdf0c56e2754e26017d",
+      "vehicle-5": "7b10d70f64e2acaf6c06e7d2e17789a820c033bf445cf906a9ee5ca60202817f",
+      "vehicle-6": "ee029e4fbe5572d2345b0a4cbe68f360d4bc285490ac9ee6881cf2204521354b",
+      "vehicle-7": "2e493054808e8120ee077b564b12d15dafd551644f8146f81ae8d15a1d084984",
+      "vehicle-8": "159fd8dadb7eebc32d914ace041d50fa3815629ca4a4108697a7b71e2b3ddf77",
+      "vehicle-9": "bd88f0c2d08472c74ed4e0fc5c22691151fd907bb974629c56ddb68f66618f4b"
+    },
+    "global_model_hash": "a46c01ff5891ce265da91e5c62c12ee84d9d417ddef0bd1ef444921ff94168cb",
+    "accuracy": 0.58,
+    "prev_hash": "000c8f31fda57c841db85215610e4d1272a8de71aec07a51e28fc16d3ceecb00",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 2272,
+    "hash": "000d8bb724174c3ab5009f19073ce68df73ec09aa847128e8861f4d839ce9580"
+  },
+  {
+    "index": 6,
+    "timestamp": 1795875909.5370526,
+    "round": 6,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "13bb3cc468eca125ad2e58bafe5c02b1621f461cb288f99961126bea805e02e7",
+      "vehicle-1": "61a490239f3aab0c65dda952820101f55df6d5c47f1c49b0c510ca267b8c8aab",
+      "vehicle-2": "f05d7b8fa506693edce0e4585d7a72bb447c06591e722004be5c49956378aaa1",
+      "vehicle-3": "a05376d6b14c1c98b10f54711dd86eb468b8ddb4df0f1887ca35b9e4475b1897",
+      "vehicle-4": "5ac9114e01772cbbd17c24136f84b1cf3444f22c7d0cbdeb3fa83fe38a7b3822",
+      "vehicle-5": "d72e789374bc771af41832e4d6dec84e76ebe8c0bbb3bb34af1ea0d09d0a5979",
+      "vehicle-6": "de7a66998cf9e4a401859270816cf6a8fb66166e110c44fcc3128023bff3c16b",
+      "vehicle-7": "cacd8fd7ef1dc148c518261fc8a04349dcee0ac01616b6516a8ae47ff810b0a4",
+      "vehicle-8": "91c34553e5d4bbaefb2a1f09334731a6734f07199ff0fdcb741b0f212186ed12",
+      "vehicle-9": "493e4ce7439968b145f8315dcbfd3a0b68c5259ad3c94330517fdf5a018a80f0"
+    },
+    "global_model_hash": "eac9143beebc5c4d87e5951c002b9e0e0ca7e38900a96ba43680fc3064125d28",
+    "accuracy": 0.6952,
+    "prev_hash": "000d8bb724174c3ab5009f19073ce68df73ec09aa847128e8861f4d839ce9580",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 413,
+    "hash": "000c21b4a0054afd8753d6a021fa07828b6124436d96ad319041df802fcdcccd"
+  },
+  {
+    "index": 7,
+    "timestamp": 1795875919.9506943,
+    "round": 7,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "d31f65e8444358efe704d8b9c1e2747170828d740e6506d82eae4c5c205a9c9a",
+      "vehicle-1": "23e9392adfa8b1a1331fe5e0730c39212af644b61fcbb8b66c579b834db82c39",
+      "vehicle-2": "419fbacb9ac1ba0b430562a879cef146850aaeadc09c6e705e275cac08455d37",
+      "vehicle-3": "deaa5498eac21a834cf50745681aa660b4047ea0d5f356aeb50dd483c479f332",
+      "vehicle-4": "c2224a789cf816453ec3749d05e108e7b9748273668158634701b8c7ff969711",
+      "vehicle-5": "8655d68065605eb950eb8fb5d2ab6ceb926a3307d1990f9738079ef720b950e7",
+      "vehicle-6": "658f42da33b79e4a95834527225c09ac428e4df87b5c528acb0f0a9612dc8b3e",
+      "vehicle-7": "9657537df1998b963241ab85890f4965fe0b2aebb64874b12c5f5201101d74cf",
+      "vehicle-8": "b841d3e3f65b38acfd13e5d39c850c2366ec14e8745b7553810836139e433e29",
+      "vehicle-9": "d9ddc6c978e18a829e08ea3f37e45e991d70efd114e9d152a3ee6b3223775f8c"
+    },
+    "global_model_hash": "9f77e7c9e3d96d66ac00846ec77ca7393f5d7dcad86eccf3c0440f77db030e0d",
+    "accuracy": 0.783,
+    "prev_hash": "000c21b4a0054afd8753d6a021fa07828b6124436d96ad319041df802fcdcccd",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 2925,
+    "hash": "000d985168b584700a5167200e02aaf576bbdfbc64b3ea10630f71d2b8f53900"
+  },
+  {
+    "index": 8,
+    "timestamp": 1795875930.304704,
+    "round": 8,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "6a0f9f04c13fa1d4643070d23b52018a7fb2f69addd6e3cccf880e8ac000d5f6",
+      "vehicle-1": "d623880ef71854ebe27e603c6fc113e381f35d342e759bc9a582a2eee3604318",
+      "vehicle-2": "0cb2ce1e6c72579f6ceef80c285cd1f9dd6410e6477671d152f0d9ccb9490d3c",
+      "vehicle-3": "884bd8c4a5000c1b9cccf71f08b23ebcd7eccb69f1830926f0682b906d802b93",
+      "vehicle-4": "ee05c0bc6dd48875d1f2d75d44d0bb1cb7e89cc9a2adde4b42bb1fd091f02d6a",
+      "vehicle-5": "644512985909d97644b7b2c7b79b2c65f55dc1abfb4b5b6f6c4c5fe9cf1a655a",
+      "vehicle-6": "5e0aa641e08d1893be8d3c50e1fadc660e3b5d1e336556b0ec6fbbbcd7947181",
+      "vehicle-7": "b9bebfdc465c63331496b8b8d1979ed24f433b9ef18791cd5a8787148d0fa121",
+      "vehicle-8": "bd11632bcd9cc4bd36531aaaca3df309a3a29fe92941f007c11ce9a27b3dfdb0",
+      "vehicle-9": "e6ba30b29b185cfe0fa824733190ed81fe7693690ea915af43538b9f747d01a8"
+    },
+    "global_model_hash": "08dd2f1a539bbe2b688315a860eb394f1c2d147e568ce2230a24a4751db92ca5",
+    "accuracy": 0.8352,
+    "prev_hash": "000d985168b584700a5167200e02aaf576bbdfbc64b3ea10630f71d2b8f53900",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 536,
+    "hash": "000179b6bec8dc5d9f1db9f477a4d9197602152eb7c08d3dc968664782ab1acc"
+  },
+  {
+    "index": 9,
+    "timestamp": 1795875940.4600227,
+    "round": 9,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "6a275a2d21a08baef1c7cfcef9362846392faf78c1ee32fe8b412a159d952849",
+      "vehicle-1": "f3b490996cf5b3e463ee4093f221c33f9be76cc0f63ac152f7b160fb4842d610",
+      "vehicle-2": "0a4f9b06618b3390035473367e126bb45e99f2e3f0ad8ec5782cf3bf8fb05618",
+      "vehicle-3": "a4297818540d577e599bd0d8c1b7218a170dd28d27a3c4a839ee788acdff7d3f",
+      "vehicle-4": "6e5819eaf80685250025fbdb514460be8422f7f91c165e7a908f7d3c26de7f79",
+      "vehicle-5": "c3bfa1fe8a58b6ffd1dd960119f170dedd6ef87cdda5fb58b2ee705d3ffad95e",
+      "vehicle-6": "21f2d638395b745c7183566dc43ad3543a691f97c8005b7eb41432c1dbf5ec4b",
+      "vehicle-7": "649b4195b86b0a14516dcd63b76c985b9e0c815ec37fbf2dc576faf729036acf",
+      "vehicle-8": "30fc3f41050c53f138cb526d427151528f73ffab56c4f2f18b7f1dc34a40f160",
+      "vehicle-9": "fc8d2aefdbb321554cb477c3985f56724206c869f5fd83f15eb487b7ff981338"
+    },
+    "global_model_hash": "b37ee06f95c6fcbb063a0786308823fdcb4fca5c46c76450ccc5b0ec87c65a79",
+    "accuracy": 0.8832,
+    "prev_hash": "000179b6bec8dc5d9f1db9f477a4d9197602152eb7c08d3dc968664782ab1acc",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 1967,
+    "hash": "0003e667b6010547033ee0e5a9078db0457abbda30e1073197863f2feb696a9a"
+  },
+  {
+    "index": 10,
+    "timestamp": 1795875950.6425545,
+    "round": 10,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "cd3d18aff13fb9709f0ff5830cc10cd865f1f648cdf0d76e5adc56e6311bc211",
+      "vehicle-1": "7bb76f4fbcd9f7a702608f2e0278cf678489a40bdc5419621a4adadc0af1e2cf",
+      "vehicle-2": "b421eb8829ab633cdacf01cd8cbace6d811ae13dd8123090d139ad155b42e75d",
+      "vehicle-3": "534274b6a0c9e27a323a34a8831bef2769482a07966e0cc3b1aede93738718d6",
+      "vehicle-4": "17f236cba52ad556d9b94b420a804f742885b27e349b643b3ea2ef4f31a8f74f",
+      "vehicle-5": "d5864c8d187862d6767af0226e10c6a0493af372d62a4015554ee8d7dee2fbf9",
+      "vehicle-6": "fb2ec7c263eb37cd3e86b840d95a4318ead655e06ee155718179a9e3f667f03f",
+      "vehicle-7": "7276222f7a9b6695a5c61f2a45485cdbf5e0b7f194f00790a337f8f0e3e4e757",
+      "vehicle-8": "d85d8f5f43c515557d68015bb3971a16fca90b3506a16861655d4aa9da6617ba",
+      "vehicle-9": "a845fa4cb2497fbb9fc4da6eff091ab16bd7635bf44cff0efcd35c62e7ed46ec"
+    },
+    "global_model_hash": "a018abe08de6e2cf12f5e3c927e2d093b1adb725a44c7b7610f64e66911a59d9",
+    "accuracy": 0.8978,
+    "prev_hash": "0003e667b6010547033ee0e5a9078db0457abbda30e1073197863f2feb696a9a",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 2663,
+    "hash": "000e866ed0e3f2a21a3819234b14ea1e7ed9f28b9c4695c8a1e1a1d7c0c6ad4f"
+  },
+  {
+    "index": 11,
+    "timestamp": 1795875960.910503,
+    "round": 11,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "0a384662e512fe113ff22abf38816772992824ec287ce26b33a55b22e60a6e1e",
+      "vehicle-1": "8af0c7457203accec0b985b4c861d8ad0686cba8f7b48ee58438ead8daf4a0ec",
+      "vehicle-2": "bd7622068f0c55883d0523a60acfeeee6bc50f7b9f1282d50e4d3e48ea5eafa7",
+      "vehicle-3": "2ff834ea7a1d617129afe85c4489e0fcf69cd610ef3697b78cbfc25faeab1d4d",
+      "vehicle-4": "aae012388739ce2c66f5cba739db84c45fdf119ee0cebb4e91e567a3354d24e1",
+      "vehicle-5": "6e531d1d37b6a8d079ff69410f340b9df98a54cf32a761c83fc0fa0aad9816b4",
+      "vehicle-6": "84f5f83cf3b0b388acb71252289019398a7667c9d56987d791f7b7389bf78519",
+      "vehicle-7": "e8a27f739c0468946fbc36fd4686c22a41aa134044a19c0a28a3ba1b33786da1",
+      "vehicle-8": "d424cb6bb78ab5785e63805a2a9bcc2f85afb0196ded8b92590c8d350cb1e632",
+      "vehicle-9": "81264fab68187019a4b496cad6e43031d84b4aef859beb2cbc8ae4ab8db52291"
+    },
+    "global_model_hash": "a77d6e01a0c339c3f5bd449de1b00b1f7d81cf2e90afd7df7c98d63910a4a39a",
+    "accuracy": 0.9157,
+    "prev_hash": "000e866ed0e3f2a21a3819234b14ea1e7ed9f28b9c4695c8a1e1a1d7c0c6ad4f",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 616,
+    "hash": "000c30bc2d9a117dbc3da4950ca47d3359205f40096e9162e513385b2f2200b3"
+  },
+  {
+    "index": 12,
+    "timestamp": 1795875971.2177844,
+    "round": 12,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "8796b175a524b632cd57978fedd15989f83f88034d3848318644347e87c83564",
+      "vehicle-1": "f640f206e5820276c23ca6ddf7035b0c697a23d7283da4db6211b7359a5f8cf3",
+      "vehicle-2": "d463697b71b98bdfc0e02082d4917f8a322d7fa02668ee09ff1f3404259bbaba",
+      "vehicle-3": "33c8ce8b53a196f234dcd855eecf53fac2c9a5cd295ba60aaac8315f0956522f",
+      "vehicle-4": "15351a0733d8d4a3d8cab9349577bc33f751dd5ffdebbccfdeb9ed07553b7243",
+      "vehicle-5": "d956a81010bc45237bf612a52a4c81fd38aaca0ced187d0198ac75404575a8ae",
+      "vehicle-6": "3dd1edb5d21c6f052b0550914e0eb158e6f9ca32a2308c03457ae3188c498b57",
+      "vehicle-7": "4c6e4d7fe8e513d1389e93ac197d784831cf43562e58c54402a6c92322c6fda9",
+      "vehicle-8": "52942682c772d85b2c7b78e7c89d3965ab460d2d176c48eb6e55c84eff75ad63",
+      "vehicle-9": "cde69de567aaaf9ed04f4a18286ba08d7a3460836de22d2dfb50938d3b8ef7da"
+    },
+    "global_model_hash": "d7edab47f6ca161468ac7f0a006c24c7d7bd18e768d634fe4d693a26c59ea82a",
+    "accuracy": 0.9236,
+    "prev_hash": "000c30bc2d9a117dbc3da4950ca47d3359205f40096e9162e513385b2f2200b3",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 3895,
+    "hash": "000cd87ea89d1bf291b715040fd80ce07a8b084e508fd2abdc03762cd936a72e"
+  },
+  {
+    "index": 13,
+    "timestamp": 1795875981.5680122,
+    "round": 13,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "62b56e763f1ac4cd81a7f1060c8db69d9a8f16c1c0f512c5058aa9b1c1c80a1d",
+      "vehicle-1": "89608661b394deb733da698fea46784fffa1745e1837aa998fde8041d8693cc7",
+      "vehicle-2": "398e374d8706301e1c8277e6edb1ae26c33274422cae562d8c2ca65fed255793",
+      "vehicle-3": "44051443c53d5ca43a1f0fe276b3d980f6d99926d6b11e519982663369ccbe05",
+      "vehicle-4": "6661958d60deddd609c806fbe0a4168012d2cd81848b18044f7853b48d46a4fa",
+      "vehicle-5": "139b082eba9e6febcb95c95a13c0cac954e4fd0a05114ab9e7411670df560541",
+      "vehicle-6": "eccd0f5169d2aff7a7952cda8314ca5e0fa6f0a607e49c5b036ee29e9fa13210",
+      "vehicle-7": "daf65a244f59d46a4a2396b09113fddaaa8e4e174b5ecd92ff4f1445a6eaa44a",
+      "vehicle-8": "c7784d27542964ce2efb7114d841a39bd5a89d82667906a00c0741224ac83fe6",
+      "vehicle-9": "fd9e06ba5a2e61a4273d4557f7d43b1c79e1f8e25735b55734ca6d19c4ff8fb7"
+    },
+    "global_model_hash": "fc6b8fa1e50af5a94c93970ba366f34c60bdc7ce1c78d9c3f8fa9080dd1d5982",
+    "accuracy": 0.9329,
+    "prev_hash": "000cd87ea89d1bf291b715040fd80ce07a8b084e508fd2abdc03762cd936a72e",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 6431,
+    "hash": "00028907a3e414910fb25ce00dc44d709776abb50940adeb0baa4d9c76e8fe80"
+  },
+  {
+    "index": 14,
+    "timestamp": 1795875992.321186,
+    "round": 14,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "1792e4e1c2ab1b149b28918cde72aeacd69052a69dd3df9e7efc7e1cda36a365",
+      "vehicle-1": "aa4e151442eb6ee926f84f2d4c05f017142a040a24bb3d2e7000f4b7b7831c83",
+      "vehicle-2": "88faa5e80cd530f2b96bc796e98a8cb080c370271ea1cb4f232c93af991f8c60",
+      "vehicle-3": "c2b4c67490bfea20b464642de61be75adc29219bd12abc7a01730eab79f6124b",
+      "vehicle-4": "32930b485b7a41442c72f92cfd11a1ab697f2e7888d82b7429a3441802fb3bb9",
+      "vehicle-5": "38743b5a490ed45cb7e574a19b8ec5cd15e05f5c317d60cde1aa715a7d5a4d3d",
+      "vehicle-6": "73dd8405122303dea1c183b761a5c94f8a467b1615962d7a6f16436f05e1e5c3",
+      "vehicle-7": "6d939dfc320e9e1e25ef9bfe95fbc4d0c791af948794b1b4586facc85f288acf",
+      "vehicle-8": "67e772dbfe5c00d30946fa81a12ce94b8ca8195ccc96efea1f4b0dcac645f70e",
+      "vehicle-9": "8d5a9aea322fa308b0f27fe2fe774b8951f5b63e24674f136b7df52c8b4f3d0a"
+    },
+    "global_model_hash": "408d5ebc0c819d6834e3f8860a835c29f8d70397cf656ebefd1512b76721d8cf",
+    "accuracy": 0.9345,
+    "prev_hash": "00028907a3e414910fb25ce00dc44d709776abb50940adeb0baa4d9c76e8fe80",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 6242,
+    "hash": "000501df1a896acebee25d186955d370a482767001e288c9a82680e68e823311"
+  },
+  {
+    "index": 15,
+    "timestamp": 1795876002.662213,
+    "round": 15,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "2a0914af479daf2a9a4c4c27f896d21342319d6b0258a64f7d78a760f91deb94",
+      "vehicle-1": "9d5327cc4468131f4f0ce5ee9e26edde977b9da8f16f965551a7c3e5c5c2d3a7",
+      "vehicle-2": "739b37dbd6ef27ff30f47ed5f4ae5bdc6a6806746779c7ad421c9286bf8244cc",
+      "vehicle-3": "17e2be08b695044f3432bfa356699b3f680dc0beca203e51b85319b8043ef9d4",
+      "vehicle-4": "f8044c09a2dac32ec24c87dcc0a74cb7f0acc2349644cfa59aa49e15c13960de",
+      "vehicle-5": "24e583832899906d83595b45466ab8e39cb42154a7719d3af6f81ef33c62e1d8",
+      "vehicle-6": "b1221b37cee5106a96fec7e4d847434d754314b55a945d21d89ccf99dc9dc5ea",
+      "vehicle-7": "e237325071ed3229c9cbb7d00fd3befbdcc4a8c038e2880279ef0e93b22e864c",
+      "vehicle-8": "5699e5f384f56d3130e8c0c7f127599da4cc998e343a1540b6a71ee60e883064",
+      "vehicle-9": "c9b76c416817b5ed70a77e309aeafe1253611e377775986921937cd55a7e20f8"
+    },
+    "global_model_hash": "1245aeaacd60e3d74476848c75c774a0671de2c7c6531b789f0edaae9e150db8",
+    "accuracy": 0.935,
+    "prev_hash": "000501df1a896acebee25d186955d370a482767001e288c9a82680e68e823311",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 6009,
+    "hash": "000f0b52c0d016dc496ed19d43574e51387e51e43a130409f4cc5423bdbb4caf"
+  },
+  {
+    "index": 16,
+    "timestamp": 1795876013.1183827,
+    "round": 16,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "16ad2c23891cca7db21818f832383f197566bc620ab138d4c7b31d474604f820",
+      "vehicle-1": "6dd23469ac9a7e2b225b2366759d4ceb8aaa2db7618f9c43346f67b37f416cdc",
+      "vehicle-2": "69cc18014a49d9e1c191e56a67e43ff98a0e19431ce4bb89106844eff11106f2",
+      "vehicle-3": "b2c4a657107e6a8b93f7ebc56978932b7c75709e27d2ed37a9e9401126134864",
+      "vehicle-4": "aa546c47f2c0738150990e2bdf09c729159a0d18ddb184c78a052efe44af385d",
+      "vehicle-5": "6813253c9fe0a99aff454c699ef3fe00db4533a0bdfd49fe0b5ac7ac2c09c65c",
+      "vehicle-6": "14562fae68c7af2590f91c7bc75f535307493ebf593c2b6717c651759aeebb51",
+      "vehicle-7": "d979c14d4d1773f2704ed5da9fe09bb2ef5800c6a5e78c5e1d015744132dcbce",
+      "vehicle-8": "201b9a7f6a8543011b6594a5518f89dd77972d128b775aeb579cc144d9310950",
+      "vehicle-9": "b989058c9e12a9cd7e4bd910eed3f634544707de27f0df8fa8fdec0adcadb25f"
+    },
+    "global_model_hash": "4565a46b250de34f65a11f79d9d9fb7f6dee532e6bf8bbe26f54f531193c8073",
+    "accuracy": 0.9409,
+    "prev_hash": "000f0b52c0d016dc496ed19d43574e51387e51e43a130409f4cc5423bdbb4caf",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 1302,
+    "hash": "000dcc7b644281a475dde28d3ece24943e5d0355a143e73d888bb83ed28eb551"
+  },
+  {
+    "index": 17,
+    "timestamp": 1795876023.3871574,
+    "round": 17,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "ad1197d4593a2bdfbd11e81a48f7535837dfd0d690ec29228dabf418a293b394",
+      "vehicle-1": "c75fe5a3169e8764f9f4ef3dd69b15bc10730298ad6c8b6e6a2b3b4d1c55f154",
+      "vehicle-2": "9e6b8233f854bcd7a741deb9e3cec28a52b5d3337f3a7425d0ca3e618fdd86cb",
+      "vehicle-3": "6437936ea1ec734c8a80b3dc1f81abce9d8a60233bc46a02c8a5fa03f75baa24",
+      "vehicle-4": "2bc5db78f93e33d3958614e53cc604d99d8957fb46514fef8421fea99e66b853",
+      "vehicle-5": "4b48a0a00595615f359b2810c1ffd14007ab2b9981576e93f9bc3c4dd1c8d4fd",
+      "vehicle-6": "ddae01218e0ea148a2033a7c64c3b53b6a8c104a9c13c95878e0720599e10a00",
+      "vehicle-7": "d0552a5edfcafa750f48af07dee21e7f34a5fead6d3fe191e754083ee9a2131f",
+      "vehicle-8": "fc210d2b40976088f0b1d6f3d947f17fe962285e79748776896e0fb1cb00158d",
+      "vehicle-9": "06001773d460a59d4e0036254980f6a9283d421870cffd57eed6db9924ca470c"
+    },
+    "global_model_hash": "35fd43d9c9b2c6e9d789e990b9d1929aef9b94b907364e947198770614b0654a",
+    "accuracy": 0.9393,
+    "prev_hash": "000dcc7b644281a475dde28d3ece24943e5d0355a143e73d888bb83ed28eb551",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 346,
+    "hash": "000e8c74cb7500c17094a184669ce0af53672fab3d1f3b74317903c4251b8f87"
+  },
+  {
+    "index": 18,
+    "timestamp": 1795876033.5285656,
+    "round": 18,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "c4ab60e5469442526f32cbd5c3edf9091d1b6ba2ec8b6e5ae23fecff3acb1b60",
+      "vehicle-1": "82c3cee25166f93bb183e671d55a0f080533f5ef1a6de55dc1b4f33d6635a521",
+      "vehicle-2": "d54635b15d964db54bfb31008e1084e442ec09f403203118b3ab0cf5ef769fb8",
+      "vehicle-3": "3c9d0e01376529ffc1984e7873ad81c16acfc31c97494f1310b6e32b66ddfe42",
+      "vehicle-4": "f13c73d3f99a70e57d8c4fcd94f7923dc15bee0774fcdb85da04e118a4c79771",
+      "vehicle-5": "2f44657cb2e89f03a3185b4a6cd5810af37bb197d4eaff72faff16923b4ea80b",
+      "vehicle-6": "afd1c5ac60bb1e1dc8ef2319a9695394559509eb1ab15a8154ca8b5938559ab4",
+      "vehicle-7": "b40ec6002caf901cfd16ddbd6dde761999365eef760a1e2b69bad25513a85ce2",
+      "vehicle-8": "d88505a4747b9f947946fb8b52521b57018bfa6d11f20ee6f404fdc43afe499a",
+      "vehicle-9": "6a15943023be1e9f9eb623a798e0cc0cb3bc26122bc58c5777b32002875b3226"
+    },
+    "global_model_hash": "055034dcf3798a2af906c367e14aa8a54d88a48b19c5c79aab1e8be5fbe43965",
+    "accuracy": 0.9439,
+    "prev_hash": "000e8c74cb7500c17094a184669ce0af53672fab3d1f3b74317903c4251b8f87",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 369,
+    "hash": "00033da91f59226f328ba365680bf240e280594a7114a36244cf7f9128d81434"
+  },
+  {
+    "index": 19,
+    "timestamp": 1795876043.8022394,
+    "round": 19,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "73e93c17ea9793630a0c1deb0750c38d8b6b4826c31130a4a5c0c323eb730d24",
+      "vehicle-1": "29e966625b1871fa56be4ede558807684551877a63c13c860a313cdd76a99f17",
+      "vehicle-2": "0e219de97f04be98ab5c1ffc59242bab3a0da42035c172cacf6caa12f38dc295",
+      "vehicle-3": "10579ce32194e53bda5217609fdfb2a47d42a050de0dd4cdc01864db940c2728",
+      "vehicle-4": "b7891156e86592c280cefbbf8af2440fc1116002ea83b5c031ea32d72ca8c818",
+      "vehicle-5": "08cd45b7002967ccaaeec3120c406a5e8942834759440d0fa007f3e25cd7f82e",
+      "vehicle-6": "1b7b72f6cb58387e771566923ead1073aad76d7aded5277c988a4d008b1d3e2c",
+      "vehicle-7": "ffc91cf623b442cd695909850176c7a63f2347f7621dfd2f249e4e069d974d91",
+      "vehicle-8": "0c8a9e94d0eabf2bb6dc58902e474f15f3d8c19bb37ac03c02c88463bd04eabd",
+      "vehicle-9": "e49cb716c4b6ef27220973a74488cfea337fa4f93b217b8b803a44775e22c03d"
+    },
+    "global_model_hash": "61f00eba1d5f33fee1fe9fbdd39a03588082f1709f13cdfe09d093c0f4328900",
+    "accuracy": 0.9438,
+    "prev_hash": "00033da91f59226f328ba365680bf240e280594a7114a36244cf7f9128d81434",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 15129,
+    "hash": "0008bbbc7e38b70ec8c591e8ef1c146559086967951b73cb6c49c93b4ec0ebde"
+  },
+  {
+    "index": 20,
+    "timestamp": 1795876054.2677171,
+    "round": 20,
+    "participants": [
+      "vehicle-0",
+      "vehicle-1",
+      "vehicle-2",
+      "vehicle-3",
+      "vehicle-4",
+      "vehicle-5",
+      "vehicle-6",
+      "vehicle-7",
+      "vehicle-8",
+      "vehicle-9"
+    ],
+    "update_hashes": {
+      "vehicle-0": "01c5471922265b062d93d1b631a4f4818048ba5f57ca511852615282ed22bcd3",
+      "vehicle-1": "2665650463e47acd59f3d669d26f0dab868f06751fd611e768d65927e7e53765",
+      "vehicle-2": "fe8f39ffc81683ed38dfda648dd180118fb4c78cce39a8370ce8c08034bc3307",
+      "vehicle-3": "716ea420eeb9b1f129e60691e3a4824476af3ed2beb0c89613b6b43759f95dda",
+      "vehicle-4": "9593db4fd6c87abdaac2f505e015cefb8f1f1c905003324e99037d1d822f8ab7",
+      "vehicle-5": "aba0c0d6e02f3d6e6d4850d1af1b2c1947a2dc92de913080debe9937a0788681",
+      "vehicle-6": "e2f8c3d4f108c76bdd03dc4cbee40da7af03e19ce54da9071f38c6c1b70c4560",
+      "vehicle-7": "0495f37a8edaf64a68d180248f1c254aaccd6cb4d7eb135f318ce1d657899582",
+      "vehicle-8": "664ce5f1248faac1ae89855e37a36eebefc5d9537fbb1a8ceab96c0d2d5dd940",
+      "vehicle-9": "09b1757639f85d12d14c097a7c7a51be4126d61c48880aa8545186e5e8984d1d"
+    },
+    "global_model_hash": "191938d67ff29d782aabe74b5b7bd53eb07eef01a19f99cd872c8f6c96276f33",
+    "accuracy": 0.947,
+    "prev_hash": "0008bbbc7e38b70ec8c591e8ef1c146559086967951b73cb6c49c93b4ec0ebde",
+    "validators": [
+      "RSU-0",
+      "RSU-1",
+      "RSU-2"
+    ],
+    "nonce": 644,
+    "hash": "000d7eccc7427480f6c53fdf37f8d6e94f54775798a8276c2958915ebdae786f"
+  }
+]

@@ -1,0 +1,15 @@
+[lf30_iid_median] round  1/15  acc=0.0510  asr=0.000  loss=3.655  clients=10  comm=15.5MB
+[lf30_iid_median] round  2/15  acc=0.1567  asr=0.000  loss=3.336  clients=10  comm=30.9MB
+[lf30_iid_median] round  3/15  acc=0.2660  asr=0.000  loss=2.875  clients=10  comm=46.4MB
+[lf30_iid_median] round  4/15  acc=0.3563  asr=0.006  loss=2.475  clients=10  comm=61.9MB
+[lf30_iid_median] round  5/15  acc=0.4330  asr=0.006  loss=2.163  clients=10  comm=77.4MB
+[lf30_iid_median] round  6/15  acc=0.4867  asr=0.006  loss=1.963  clients=10  comm=92.8MB
+[lf30_iid_median] round  7/15  acc=0.5103  asr=0.000  loss=1.821  clients=10  comm=108.3MB
+[lf30_iid_median] round  8/15  acc=0.5620  asr=0.006  loss=1.622  clients=10  comm=123.8MB
+[lf30_iid_median] round  9/15  acc=0.5817  asr=0.006  loss=1.564  clients=10  comm=139.2MB
+[lf30_iid_median] round 10/15  acc=0.6030  asr=0.012  loss=1.393  clients=10  comm=154.7MB
+[lf30_iid_median] round 11/15  acc=0.6357  asr=0.000  loss=1.327  clients=10  comm=170.2MB
+[lf30_iid_median] round 12/15  acc=0.6640  asr=0.000  loss=1.204  clients=10  comm=185.7MB
+[lf30_iid_median] round 13/15  acc=0.6947  asr=0.000  loss=1.107  clients=10  comm=201.1MB
+[lf30_iid_median] round 14/15  acc=0.7373  asr=0.000  loss=1.038  clients=10  comm=216.6MB
+[lf30_iid_median] round 15/15  acc=0.7457  asr=0.000  loss=0.968  clients=10  comm=232.1MB

@@ -1,0 +1,5 @@
+{
+ "before": "chain valid (21 blocks)",
+ "after_tampering_block_3": "block 3: content was modified (hash mismatch)",
+ "after_recomputing_hash": "block 3: invalid proof-of-work"
+}

@@ -1,0 +1,15 @@
+[lf30_noniid_median] round  1/15  acc=0.0727  asr=0.006  loss=3.672  clients=10  comm=15.5MB
+[lf30_noniid_median] round  2/15  acc=0.1933  asr=0.012  loss=3.349  clients=10  comm=30.9MB
+[lf30_noniid_median] round  3/15  acc=0.2967  asr=0.000  loss=2.928  clients=10  comm=46.4MB
+[lf30_noniid_median] round  4/15  acc=0.3223  asr=0.000  loss=2.616  clients=10  comm=61.9MB
+[lf30_noniid_median] round  5/15  acc=0.3893  asr=0.000  loss=2.402  clients=10  comm=77.4MB
+[lf30_noniid_median] round  6/15  acc=0.4150  asr=0.000  loss=2.263  clients=10  comm=92.8MB
+[lf30_noniid_median] round  7/15  acc=0.4643  asr=0.000  loss=2.037  clients=10  comm=108.3MB
+[lf30_noniid_median] round  8/15  acc=0.5030  asr=0.000  loss=1.909  clients=10  comm=123.8MB
+[lf30_noniid_median] round  9/15  acc=0.5530  asr=0.000  loss=1.773  clients=10  comm=139.2MB
+[lf30_noniid_median] round 10/15  acc=0.5623  asr=0.000  loss=1.665  clients=10  comm=154.7MB
+[lf30_noniid_median] round 11/15  acc=0.5893  asr=0.000  loss=1.563  clients=10  comm=170.2MB
+[lf30_noniid_median] round 12/15  acc=0.6063  asr=0.000  loss=1.450  clients=10  comm=185.7MB
+[lf30_noniid_median] round 13/15  acc=0.6373  asr=0.000  loss=1.360  clients=10  comm=201.1MB
+[lf30_noniid_median] round 14/15  acc=0.6307  asr=0.000  loss=1.309  clients=10  comm=216.6MB
+[lf30_noniid_median] round 15/15  acc=0.6640  asr=0.000  loss=1.226  clients=10  comm=232.1MB

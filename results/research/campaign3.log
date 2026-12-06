@@ -1,0 +1,14 @@
+27 runs to do (61 already done), 3 workers
+[   318s] 1/27 lf30_iid_reputation seed 0: ok
+[   318s] 2/27 tg30_iid_reputation seed 0: ok
+[   320s] 3/27 clean_iid_reputation seed 0: ok
+[   624s] 4/27 lf30_noniid_reputation_accratio seed 0: ok
+[   624s] 5/27 clean_noniid_reputation_accratio seed 0: ok
+[   640s] 6/27 sl30_iid_reputation seed 0: ok
+[   818s] 7/27 lf20_iid_reputation seed 0: FAILED (1)
+[   938s] 8/27 lf10_iid_reputation seed 0: ok
+[   942s] 9/27 lf30_iid_reputation_badrsu seed 0: ok
+[  1126s] 10/27 lf40_iid_reputation seed 0: ok
+[  1318s] 11/27 lf30_noniid_fedavg_full seed 0: ok
+[  1324s] 12/27 lf30_noniid_median_full seed 0: ok
+[  1647s] 13/27 lf30_noniid_reputation_full seed 0: ok

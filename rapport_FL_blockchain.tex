@@ -1,0 +1,1237 @@
+% =====================================================================
+%  Rapport de projet de recherche
+%  Apprentissage fédéré sécurisé par blockchain pour la reconnaissance
+%  des panneaux de signalisation dans les systèmes de transport intelligents
+%  Compilation : pdflatex rapport.tex (deux passes) ou latexmk -pdf rapport.tex
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+% ---------- Langue et encodage ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}\renewcommand{\listtablename}{Liste des tableaux}}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.15}
+
+% ---------- Mathématiques ----------
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+
+% ---------- Tableaux, figures ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------- Liens ----------
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Couleurs ----------
+\definecolor{bleu}{HTML}{2F7BD9}
+\definecolor{bleuclair}{HTML}{E6F0FB}
+\definecolor{gris}{HTML}{C4C2B8}
+\definecolor{grisfond}{HTML}{F1F0EC}
+\definecolor{grisbord}{HTML}{BDBBB3}
+
+% ---------- En-têtes ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Apprentissage fédéré sécurisé par blockchain}
+\fancyhead[R]{\small\itshape \leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Titres de chapitres ----------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{bleu!70!black}}
+  {\large\chaptertitlename~\thechapter}
+  {6pt}
+  {\LARGE}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+
+% ---------- Commandes ----------
+\newcommand{\BAcc}{\mathrm{BAcc}}
+\newcommand{\pc}{\,\%}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  Page de garde
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  {\large [Nom de l'école d'ingénieurs]\par}
+  \vspace{2pt}
+  {\normalsize Département [Informatique / Télécommunications]\par}
+  \vspace{2.5cm}
+  {\Large\scshape Rapport de projet de recherche\par}
+  \vspace{1cm}
+  \rule{\textwidth}{1pt}\par\vspace{0.5cm}
+  {\LARGE\bfseries Apprentissage fédéré sécurisé par blockchain pour la
+  reconnaissance des panneaux de signalisation dans les systèmes de
+  transport intelligents\par}
+  \vspace{0.5cm}
+  {\large\itshape Vers une agrégation pondérée par la réputation contre
+  l'empoisonnement\par}
+  \vspace{0.4cm}\rule{\textwidth}{1pt}\par
+  \vfill
+  \begin{tabular}{ll}
+    \textbf{Réalisé par :} & [Prénom NOM], [Prénom NOM] \\[4pt]
+    \textbf{Encadré par :} & [Pr. Prénom NOM]
+  \end{tabular}
+  \vfill
+  {\large Année universitaire 2026--2027\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  Résumé / Abstract
+% ---------------------------------------------------------------------
+\pagenumbering{roman}
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\markboth{Résumé}{}
+
+Les systèmes de transport intelligents (ITS) reposent sur des modèles de
+vision entraînés à partir des images captées par les véhicules. Centraliser
+ces images pose des problèmes de confidentialité, de bande passante et de
+silos de données. L'apprentissage fédéré (FL) entraîne le modèle localement
+dans chaque véhicule et ne partage que des mises à jour de paramètres. Il
+reste vulnérable aux véhicules malveillants qui empoisonnent ces mises à
+jour, et dépend d'un serveur d'agrégation unique.
+
+Ce rapport étudie l'état de l'art du FL dans les ITS, des attaques par
+empoisonnement, des méthodes d'agrégation robuste et de l'intégration de la
+blockchain. Nos expériences préliminaires sur le jeu de données GTSRB
+(43~classes, 10~véhicules simulés) montrent que la médiane neutralise des
+mises à jour aléatoires (94,1\pc{} de précision contre 2,8\pc{} pour FedAvg)
+mais échoue face au retournement d'étiquettes (87,6\pc{} contre 90,9\pc{}
+pour FedAvg). Nous proposons donc une agrégation pondérée par une réputation
+enregistrée sur une blockchain de consortium tenue par les unités de bord de
+route (RSU), et définissons le protocole expérimental qui permettra de la
+valider.
+
+\medskip
+\noindent\textbf{Mots-clés :} apprentissage fédéré, systèmes de transport
+intelligents, blockchain, réputation, empoisonnement, agrégation robuste,
+reconnaissance de panneaux, GTSRB.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{}
+\begin{otherlanguage}{english}
+Intelligent Transportation Systems (ITS) depend on vision models trained on
+vehicle camera data, whose centralisation raises privacy, bandwidth and
+data-silo issues. Federated Learning (FL) keeps images on board and shares
+only model updates, but remains exposed to poisoning by malicious vehicles
+and to a single aggregation server.
+
+This report reviews FL in ITS, poisoning attacks, robust aggregation and
+blockchain-based FL. Preliminary experiments on GTSRB show that
+coordinate-wise median defeats random-update attackers (94.1\% vs 2.8\% for
+FedAvg) but fails against label flipping (87.6\% vs 90.9\%). We therefore
+propose a reputation-weighted aggregation whose scores are recorded on a
+consortium blockchain run by roadside units, together with the protocol to
+evaluate it.
+
+\medskip
+\noindent\textbf{Keywords:} federated learning, intelligent transportation
+systems, blockchain, reputation, poisoning, robust aggregation, traffic sign
+recognition.
+\end{otherlanguage}
+
+% ---------------------------------------------------------------------
+%  Tables des matières
+% ---------------------------------------------------------------------
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ---------------------------------------------------------------------
+%  Liste des abréviations
+% ---------------------------------------------------------------------
+\chapter*{Liste des abréviations}
+\addcontentsline{toc}{chapter}{Liste des abréviations}
+\markboth{Liste des abréviations}{}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+  \toprule
+  \textbf{Sigle} & \textbf{Signification} \\
+  \midrule
+  CNN    & \textit{Convolutional Neural Network} --- réseau de neurones convolutif \\
+  DP     & \textit{Differential Privacy} --- confidentialité différentielle \\
+  FedAvg & \textit{Federated Averaging} --- moyenne fédérée \\
+  FL     & \textit{Federated Learning} --- apprentissage fédéré \\
+  GTSRB  & \textit{German Traffic Sign Recognition Benchmark} \\
+  IID    & Indépendantes et identiquement distribuées \\
+  IoV    & \textit{Internet of Vehicles} --- Internet des véhicules \\
+  ITS    & \textit{Intelligent Transportation Systems} --- systèmes de transport intelligents \\
+  MEC    & \textit{Multi-access Edge Computing} --- informatique en périphérie \\
+  PBFT   & \textit{Practical Byzantine Fault Tolerance} \\
+  PoW    & \textit{Proof of Work} --- preuve de travail \\
+  RSU    & \textit{Road Side Unit} --- unité de bord de route \\
+  V2X    & \textit{Vehicle-to-Everything} --- communication véhicule-à-tout \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+%  Introduction générale
+% =====================================================================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{}
+
+La reconnaissance automatique des panneaux de signalisation est une brique
+essentielle des véhicules connectés et autonomes. Elle alimente l'aide à la
+conduite (limitation de vitesse, priorités, interdictions) et, à terme, la
+planification de trajectoire. Les réseaux convolutifs atteignent sur ce
+problème des performances supérieures à celles de l'humain~\cite{stallkamp},
+à condition de disposer de grandes quantités d'images variées.
+
+Dans les systèmes de transport intelligents (ITS), ces images sont produites
+par des milliers de caméras embarquées. L'approche classique consiste à les
+remonter vers un serveur cloud pour un entraînement centralisé. Zhang
+et~al.~\cite{zhang} identifient trois limites à cette approche : une
+performance temps réel médiocre due au volume de données à transférer,
+l'existence de silos de données entre constructeurs et flottes, et la
+difficulté à garantir la confidentialité des données (visages, plaques,
+trajets).
+
+L'apprentissage fédéré (\textit{Federated Learning}, FL), introduit par
+McMahan et~al.~\cite{mcmahan}, répond à ces limites : chaque véhicule
+entraîne le modèle localement et n'envoie au serveur que ses mises à jour de
+paramètres. Le FL crée cependant de nouveaux risques. Le serveur ne voit plus
+les données et ne peut donc pas vérifier l'honnêteté des participants. Un
+véhicule compromis peut empoisonner le modèle
+global~\cite{tolpegin,fang}. Le serveur d'agrégation lui-même devient un
+point unique de défaillance et de confiance~\cite{blockfl}.
+
+\section*{Problématique}
+\addcontentsline{toc}{section}{Problématique}
+
+Les méthodes d'agrégation robuste (Krum, médiane, moyenne tronquée) écartent
+les mises à jour statistiquement aberrantes~\cite{krum,yin,bulyan}. Nos
+expériences préliminaires montrent qu'elles échouent lorsque l'attaque
+produit des mises à jour plausibles, comme le retournement d'étiquettes, et
+que les données sont hétérogènes entre véhicules. La blockchain a été
+proposée pour décentraliser et tracer
+l'agrégation~\cite{blockfl,pokhrel,lu}, mais elle est le plus souvent
+utilisée comme simple registre, sans participer à la défense.
+
+La question de recherche de ce travail est donc la suivante :
+
+\begin{quote}
+\itshape Une réputation des véhicules, calculée par les unités de bord de
+route et enregistrée sur une blockchain de consortium, permet-elle de
+défendre l'apprentissage fédéré de la reconnaissance de panneaux contre le
+retournement d'étiquettes, là où l'agrégation robuste statistique échoue ?
+\end{quote}
+
+\section*{Contributions}
+\addcontentsline{toc}{section}{Contributions}
+
+\begin{enumerate}
+  \item Un état de l'art structuré du FL dans les ITS, des attaques par
+        empoisonnement, des défenses par agrégation robuste et des
+        architectures FL fondées sur la blockchain.
+  \item Une évaluation préliminaire sur GTSRB qui met en évidence la limite
+        de l'agrégation robuste face au retournement d'étiquettes.
+  \item La conception d'un mécanisme d'agrégation pondérée par la
+        réputation, dont les scores sont validés et enregistrés sur la
+        chaîne par les RSU.
+  \item Un protocole expérimental complet pour valider ce mécanisme dans la
+        phase applicative du projet.
+\end{enumerate}
+
+\section*{Organisation du rapport}
+\addcontentsline{toc}{section}{Organisation du rapport}
+
+Le chapitre~\ref{ch:contexte} présente le contexte et le principe du FL. Le
+chapitre~\ref{ch:etat} dresse l'état de l'art et en dégage les lacunes. Le
+chapitre~\ref{ch:approche} décrit l'approche proposée. Le
+chapitre~\ref{ch:eval} détaille la méthodologie d'évaluation et les
+résultats préliminaires. Une conclusion ouvre sur les perspectives.
+
+% =====================================================================
+%  Chapitre 1
+% =====================================================================
+\chapter{Contexte et notions fondamentales}
+\label{ch:contexte}
+
+\section{Les systèmes de transport intelligents}
+
+Un ITS intègre capteurs, communications et intelligence artificielle pour
+améliorer la sécurité et l'efficacité du trafic. Zhang et~al.~\cite{zhang}
+le décrivent en trois couches : une \emph{couche terminale} qui collecte
+l'information (caméras, capteurs embarqués, boucles de comptage), une
+\emph{couche support} qui transmet, stocke et calcule (réseaux véhiculaires,
+MEC, cloud), et une \emph{couche applicative} (gestion du trafic, conduite
+assistée, ville intelligente). Le même survey retient trois scénarios
+principaux : la prédiction du flux de trafic, la reconnaissance de cibles
+(panneaux, piétons, véhicules) et l'informatique véhiculaire en périphérie.
+
+Notre travail se place dans le deuxième scénario. La reconnaissance de
+panneaux doit être fiable : une limitation \enquote{30} lue \enquote{80} ou
+un \enquote{stop} ignoré a des conséquences directes sur la sécurité. Elle
+doit aussi s'adapter à la diversité des conditions (météo, éclairage, usure,
+pays), ce qui exige des données issues d'un grand nombre de véhicules.
+
+\section{Limites de l'apprentissage centralisé}
+
+Dans le schéma centralisé, chaque véhicule envoie ses images brutes au
+cloud, qui entraîne un modèle unique. Trois limites ressortent de la
+littérature~\cite{zhang,kairouz} :
+
+\begin{itemize}
+  \item \textbf{Confidentialité :} les images contiennent des visages, des
+        plaques d'immatriculation et révèlent les trajets des conducteurs.
+        Leur centralisation tombe sous le coup de réglementations comme le
+        RGPD.
+  \item \textbf{Coût de communication :} une caméra embarquée produit un flux
+        continu. Le transférer vers le cloud sature le réseau et ajoute une
+        latence incompatible avec le temps réel.
+  \item \textbf{Silos de données :} constructeurs et opérateurs de flottes ne
+        partagent pas leurs données, qui sont un actif commercial.
+\end{itemize}
+
+\section{L'apprentissage fédéré}
+
+Le FL renverse le schéma : le modèle va vers les données. McMahan
+et~al.~\cite{mcmahan} proposent l'algorithme FedAvg, dont un tour $t$ se
+déroule en quatre étapes :
+
+\begin{enumerate}
+  \item Le serveur sélectionne un sous-ensemble $S_t$ de $K$ clients et leur
+        diffuse le modèle global $w_t$.
+  \item Chaque client $k$ entraîne $w_t$ sur ses $n_k$ données locales
+        pendant $E$ époques et obtient $w_t^k$.
+  \item Chaque client renvoie sa mise à jour $\Delta_k = w_t^k - w_t$.
+  \item Le serveur agrège les mises à jour, pondérées par la taille des jeux
+        de données locaux :
+        \begin{equation}
+          w_{t+1} = w_t + \sum_{k \in S_t} \frac{n_k}{n}\,\Delta_k,
+          \qquad n = \sum_{k \in S_t} n_k .
+          \label{eq:fedavg}
+        \end{equation}
+\end{enumerate}
+
+Les images ne quittent jamais le véhicule. Seuls des vecteurs de paramètres
+transitent, dont la taille est fixe et indépendante du volume de données
+collectées. Kairouz et~al.~\cite{kairouz} distinguent le FL
+\enquote{cross-device} (millions de terminaux peu fiables) du FL
+\enquote{cross-silo} (quelques organisations stables). Une flotte de
+véhicules connectés relève du premier cas : participants nombreux,
+intermittents et potentiellement non dignes de confiance.
+
+\section{Les nouveaux défis introduits par le FL}
+
+Le FL déplace les problèmes plus qu'il ne les supprime. Le
+survey~\cite{zhang} et la synthèse de Kairouz et~al.~\cite{kairouz} en
+identifient quatre familles :
+
+\begin{itemize}
+  \item \textbf{Hétérogénéité statistique (non-IID) :} chaque véhicule voit
+        les panneaux de ses propres trajets ; un véhicule urbain rencontre
+        surtout des limitations à 30 et 50, un véhicule autoroutier des
+        limitations à 110 et 130.
+  \item \textbf{Coût de communication :} les mises à jour sont envoyées à
+        chaque tour, sur des liens sans fil instables.
+  \item \textbf{Fuite d'information :} les gradients partagés permettent
+        parfois de reconstruire les images d'entraînement~\cite{dlg}.
+  \item \textbf{Participants malveillants et serveur de confiance :} le
+        serveur ne peut pas inspecter les données et doit faire confiance aux
+        mises à jour reçues ; il est lui-même un point unique de défaillance.
+\end{itemize}
+
+Le chapitre suivant examine comment la littérature traite ces défis, en se
+concentrant sur le dernier.
+
+% =====================================================================
+%  Chapitre 2
+% =====================================================================
+\chapter{État de l'art}
+\label{ch:etat}
+
+\section{L'apprentissage fédéré appliqué aux ITS}
+
+Le survey de Zhang et~al.~\cite{zhang} recense les usages du FL dans les
+trois scénarios des ITS. Pour la reconnaissance de cibles, il souligne que
+les modèles de vision sont lourds, que les données sont fortement réparties
+entre véhicules et que le FL permet de les exploiter sans les déplacer. Il
+conclut sur des défis ouverts : efficacité des communications, hétérogénéité
+des données et sécurité du processus d'agrégation.
+
+Plusieurs travaux récents appliquent le FL à la reconnaissance de panneaux
+sur GTSRB. Lian et~al.~\cite{lian} proposent un FL optimisé pour l'Internet
+des véhicules, qui réduit la taille des mises à jour par sparsification. Ces
+travaux traitent la performance et le coût de communication, mais supposent
+tous des véhicules honnêtes. Le jeu de données GTSRB~\cite{stallkamp}, avec
+43~classes et plus de 50\,000 images, s'est imposé comme banc d'essai de
+référence pour ce problème.
+
+\section{L'hétérogénéité des données (non-IID)}
+
+En FL, les données des clients ne suivent pas la même distribution. Hsu
+et~al.~\cite{hsu} proposent de simuler cette hétérogénéité en tirant la
+proportion de chaque classe chez chaque client selon une loi de Dirichlet de
+paramètre $\alpha$ : plus $\alpha$ est petit, plus chaque client se
+concentre sur quelques classes. Ce protocole est devenu la norme
+d'évaluation. L'hétérogénéité ralentit la convergence de FedAvg et dégrade
+la précision finale. FedProx~\cite{fedprox} ajoute un terme de
+régularisation qui limite l'écart entre le modèle local et le modèle global.
+
+Ce point est central pour la sécurité : un client honnête mais atypique
+ressemble statistiquement à un attaquant. Les défenses fondées sur la
+détection d'anomalies risquent donc d'exclure des véhicules honnêtes, par
+exemple ceux qui circulent dans une région aux panneaux rares.
+
+\section{Les attaques par empoisonnement}
+
+La littérature distingue deux familles d'empoisonnement~\cite{kairouz} :
+
+\begin{itemize}
+  \item \textbf{Empoisonnement des données :} l'attaquant modifie ses
+        données locales et entraîne honnêtement. Le cas typique est le
+        retournement d'étiquettes (\textit{label flipping}), où les images
+        d'une classe source sont étiquetées comme une classe cible. Tolpegin
+        et~al.~\cite{tolpegin} montrent qu'il dégrade fortement la précision
+        sur les classes visées, même avec une faible proportion de
+        participants malveillants, et que son effet est maximal en fin
+        d'entraînement.
+  \item \textbf{Empoisonnement du modèle :} l'attaquant fabrique directement
+        sa mise à jour. Fang et~al.~\cite{fang} formulent cette attaque comme
+        un problème d'optimisation et dégradent significativement Krum,
+        Bulyan, la médiane et la moyenne tronquée, pourtant conçues pour
+        résister. Bagdasaryan et~al.~\cite{bagdasaryan} montrent qu'un seul
+        participant peut implanter une porte dérobée par remplacement du
+        modèle.
+\end{itemize}
+
+Dans un contexte routier, le retournement d'étiquettes a un sens concret :
+faire lire \enquote{limitation 80} à la place de \enquote{limitation 30}, ou
+\enquote{cédez le passage} à la place de \enquote{stop}. L'attaque est peu
+coûteuse, ne demande aucune connaissance du modèle et produit des mises à
+jour d'apparence normale. Shejwalkar et~al.~\cite{shejwalkar} relativisent
+toutefois la menace : en production, avec une faible proportion de clients
+compromis, des défenses simples suffisent souvent. L'enjeu est donc
+d'évaluer les défenses dans des scénarios réalistes, et pas seulement face à
+des attaques extrêmes.
+
+\section{L'agrégation robuste}
+
+L'agrégation robuste remplace la moyenne de FedAvg par un estimateur moins
+sensible aux valeurs aberrantes.
+
+\begin{itemize}
+  \item \textbf{Krum}~\cite{krum} sélectionne la mise à jour la plus proche
+        de ses $n - f - 2$ voisines, où $f$ est le nombre d'attaquants
+        toléré. Sa complexité est quadratique en nombre de clients.
+  \item \textbf{Médiane et moyenne tronquée coordonnée par
+        coordonnée}~\cite{yin} : pour chaque paramètre, on prend la médiane
+        des valeurs reçues, ou la moyenne après avoir retiré une fraction
+        $\beta$ des valeurs extrêmes. Yin et~al. prouvent que ces estimateurs
+        atteignent des taux statistiques optimaux.
+  \item \textbf{Bulyan}~\cite{bulyan} combine Krum et la moyenne tronquée,
+        car les auteurs montrent que les règles précédentes laissent à
+        l'attaquant une marge de manœuvre qui croît avec la dimension du
+        modèle.
+\end{itemize}
+
+Ces méthodes partagent une hypothèse : les mises à jour malveillantes sont
+des valeurs aberrantes. Elles ne sont pas conçues pour une attaque qui
+produit des mises à jour plausibles, et l'hétérogénéité non-IID brouille
+encore la frontière entre honnête et malveillant.
+
+\section{Les défenses fondées sur la confiance}
+
+Une seconde famille attribue un poids de confiance à chaque client au lieu de
+filtrer statistiquement.
+
+\begin{itemize}
+  \item \textbf{FLTrust}~\cite{fltrust} : le serveur détient un petit jeu de
+        données propre (moins de 100 exemples suffisent selon les auteurs).
+        Il calcule sa propre mise à jour de référence, puis pondère chaque
+        client par la similarité cosinus, tronquée à zéro, entre sa mise à
+        jour et la référence.
+  \item \textbf{FoolsGold}~\cite{foolsgold} : repère les clients sybilles,
+        contrôlés par un même adversaire, à la similarité excessive de leurs
+        mises à jour successives, et réduit leur poids.
+  \item \textbf{Réputation :} Kang et~al.~\cite{kang2019,kang2020} proposent
+        de sélectionner les participants selon une réputation calculée à
+        partir de leurs interactions passées, avec une logique subjective qui
+        combine opinions directes et recommandations.
+\end{itemize}
+
+Ces défenses exploitent l'historique ou une référence, ce que la médiane ne
+fait pas. Elles reposent cependant sur un serveur central qui calcule et
+stocke les scores, et qu'il faut croire sur parole.
+
+\section{La confidentialité des mises à jour}
+
+Partager des gradients n'est pas anodin : Zhu et~al.~\cite{dlg}
+reconstruisent les images d'entraînement pixel par pixel à partir des
+gradients échangés. La confidentialité différentielle (DP)~\cite{abadi}
+borne cette fuite en écrêtant chaque mise à jour, puis en y ajoutant un
+bruit gaussien calibré. Le compromis entre bruit et précision est bien
+documenté. Ce volet est complémentaire de notre travail : la réputation doit
+rester calculable lorsque les mises à jour sont bruitées.
+
+\section{Blockchain et apprentissage fédéré}
+
+La blockchain est un registre distribué, répliqué entre nœuds, où chaque
+bloc contient l'empreinte cryptographique du précédent~\cite{nakamoto}.
+Modifier un bloc passé invalide toute la suite de la chaîne. Un mécanisme de
+consensus, comme la preuve de travail~\cite{nakamoto} ou
+PBFT~\cite{pbft} pour les chaînes de consortium, décide quels blocs sont
+acceptés.
+
+Appliquée au FL, elle répond au problème du serveur de confiance :
+
+\begin{itemize}
+  \item \textbf{BlockFL}~\cite{blockfl} remplace le serveur par un réseau de
+        mineurs qui vérifient et enregistrent les mises à jour locales. Les
+        auteurs analysent la latence de bout en bout et le taux optimal de
+        génération des blocs.
+  \item \textbf{Pokhrel et Choi}~\cite{pokhrel} adaptent cette architecture
+        aux véhicules autonomes : les mises à jour des véhicules sont
+        échangées et vérifiées par la chaîne, et le taux d'arrivée des blocs
+        est réglé pour minimiser le délai.
+  \item \textbf{Lu et~al.}~\cite{lu} proposent un FL asynchrone adossé à une
+        blockchain pour le partage sécurisé de données dans l'Internet des
+        véhicules.
+  \item \textbf{Kang et~al.}~\cite{kang2019,kang2020} stockent les
+        réputations des participants sur une blockchain de consortium tenue
+        par des nœuds en périphérie, afin de les rendre infalsifiables et non
+        répudiables.
+  \item \textbf{Mun et~al.}~\cite{mun} combinent blockchain décentralisée,
+        signatures légères et réputation des véhicules pour sélectionner des
+        participants fiables en IoV.
+\end{itemize}
+
+Dans la plupart de ces architectures, la blockchain sert à tracer et à
+décentraliser. Quand une réputation est utilisée, elle sert surtout à
+sélectionner les participants ou à les rémunérer. Elle n'est que rarement
+évaluée comme poids d'agrégation face à une attaque précise et comparée aux
+défenses statistiques.
+
+\section{Synthèse et lacunes}
+
+Le tableau~\ref{tab:synthese} résume les approches étudiées. Trois lacunes
+ressortent de cette analyse :
+
+\begin{enumerate}
+  \item Les défenses statistiques, les plus simples à déployer, sont mal
+        adaptées au retournement d'étiquettes, attaque réaliste et peu
+        coûteuse en contexte routier.
+  \item Les défenses fondées sur la confiance supposent un serveur central
+        honnête, ce qui contredit l'objectif de décentralisation des ITS.
+  \item Les architectures FL-blockchain véhiculaires utilisent la chaîne
+        comme registre, sans mesurer son apport à la robustesse de
+        l'agrégation.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Synthèse comparative des approches de l'état de l'art}
+  \label{tab:synthese}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}
+      >{\raggedright\arraybackslash}p{1.25cm}
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}p{2.3cm}@{}}
+    \toprule
+    \textbf{Approche} & \textbf{Réf.} & \textbf{Défend contre} &
+    \textbf{Limite principale} & \textbf{Point de confiance} \\
+    \midrule
+    FedAvg & \cite{mcmahan} & Rien &
+      S'effondre face à une seule mise à jour aberrante & Serveur central \\
+    Krum, Bulyan & \cite{krum,bulyan} & Mises à jour aberrantes &
+      Coût quadratique ; contournable par une attaque optimisée~\cite{fang}
+      & Serveur central \\
+    Médiane, moyenne tronquée & \cite{yin} & Mises à jour aberrantes &
+      Inefficaces face à des mises à jour plausibles ; pénalisent les
+      clients non-IID & Serveur central \\
+    FLTrust & \cite{fltrust} & Attaques variées, y compris adaptatives &
+      Exige un jeu de données propre côté serveur &
+      Serveur central + jeu racine \\
+    FoolsGold & \cite{foolsgold} & Attaques sybilles coordonnées &
+      Coût quadratique ; inefficace contre un attaquant isolé &
+      Serveur central \\
+    Réputation sur blockchain & \cite{kang2019,kang2020,mun} &
+      Participants peu fiables &
+      Évaluée pour la sélection ou l'incitation, rarement comme défense
+      d'agrégation & Consortium de nœuds \\
+    BlockFL et variantes IoV & \cite{blockfl,pokhrel,lu} &
+      Serveur malveillant, falsification de l'historique &
+      Ne filtre pas les mises à jour empoisonnées & Consortium de mineurs \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Notre approche vise l'intersection de ces trois lacunes : une confiance
+calculée de façon décentralisée par les RSU, conservée sur la chaîne et
+utilisée directement comme poids d'agrégation.
+
+% =====================================================================
+%  Chapitre 3
+% =====================================================================
+\chapter{Approche proposée : agrégation pondérée par une réputation sur
+blockchain}
+\label{ch:approche}
+\markboth{Approche proposée}{}
+
+Nous proposons que les unités de bord de route (RSU) évaluent chaque mise à
+jour sur un petit jeu de validation, que ces évaluations soient cumulées
+dans une réputation enregistrée sur une blockchain de consortium, et que
+cette réputation serve directement de poids d'agrégation. L'idée combine
+l'évaluation par référence de FLTrust~\cite{fltrust} et la réputation sur
+blockchain de Kang et~al.~\cite{kang2019,kang2020}, en supprimant le serveur
+unique de confiance.
+
+\section{Modèle du système}
+
+Le système comprend trois types d'acteurs :
+
+\begin{itemize}
+  \item \textbf{Véhicules (clients FL) :} chacun détient des images de
+        panneaux privées, entraîne le modèle localement et envoie sa mise à
+        jour $\Delta_k$ à la RSU la plus proche.
+  \item \textbf{RSU validatrices} ($V$ nœuds, typiquement 3 à 7) : opérées
+        par le gestionnaire routier, elles disposent d'une puissance de
+        calcul de type MEC et d'un petit jeu de validation $D_v$ issu du
+        catalogue officiel de panneaux (par exemple 20 images par classe).
+        Elles évaluent les mises à jour et tiennent la blockchain.
+  \item \textbf{Blockchain de consortium :} registre répliqué sur les RSU.
+        Chaque bloc correspond à un tour de FL.
+\end{itemize}
+
+L'agrégation est déterministe : toute RSU peut la recalculer à partir du
+contenu d'un bloc et vérifier que le modèle publié est correct. La
+figure~\ref{fig:archi} illustre l'architecture : les véhicules envoient
+leurs mises à jour, les RSU les notent indépendamment, et seul un bloc
+approuvé par le consortium fixe la réputation et le nouveau modèle.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    >={Stealth[length=2.2mm]},
+    veh/.style={draw=grisbord, rounded corners=3pt, fill=white,
+                minimum width=3.6cm, minimum height=1.05cm, align=center},
+    rsu/.style={draw=grisbord, rounded corners=3pt, fill=grisfond!60,
+                minimum width=3.6cm, minimum height=1.05cm, align=center},
+    agg/.style={draw=bleu, very thick, rounded corners=3pt, fill=bleuclair,
+                minimum width=7.2cm, minimum height=1.1cm, align=center},
+    bloc/.style={draw=grisbord, rounded corners=3pt, fill=white,
+                 minimum width=2.4cm, minimum height=0.75cm},
+    blocb/.style={draw=bleu, very thick, rounded corners=3pt, fill=bleuclair,
+                  minimum width=2.4cm, minimum height=0.75cm, font=\small\bfseries},
+    fleche/.style={->, draw=gray!70},
+    lab/.style={font=\scriptsize, text=gray!70!black}
+  ]
+  % Véhicules
+  \node[veh] (v1) at (0,0)   {\textbf{Véhicule 1}\\[-1pt]{\scriptsize entraînement local}};
+  \node[veh] (v2) at (4.2,0) {\textbf{Véhicule 2}\\[-1pt]{\scriptsize entraînement local}};
+  \node[veh] (vk) at (8.4,0) {\textbf{Véhicule $K$}\\[-1pt]{\scriptsize entraînement local}};
+
+  % RSU
+  \node[rsu] (r1) at (0,-2.6)   {\textbf{RSU 1}\\[-1pt]{\scriptsize score $q$ de chaque $\Delta_k$ sur $D_1$}};
+  \node[rsu] (r2) at (4.2,-2.6) {\textbf{RSU 2}\\[-1pt]{\scriptsize score $q$ de chaque $\Delta_k$ sur $D_2$}};
+  \node[rsu] (r3) at (8.4,-2.6) {\textbf{RSU 3}\\[-1pt]{\scriptsize score $q$ de chaque $\Delta_k$ sur $D_3$}};
+  \begin{scope}[on background layer]
+    \node[draw=grisbord, rounded corners=4pt, fill=grisfond,
+          fit=(r1)(r3), inner sep=8pt, inner ysep=10pt, yshift=6pt,
+          label={[anchor=north west, font=\small\bfseries, yshift=-1pt]north west:Consortium de RSU validatrices}]
+          (cons) {};
+  \end{scope}
+
+  % Agrégation
+  \node[agg] (agg) at (4.2,-4.9)
+    {\textbf{Réputation et agrégation pondérée}\\[-1pt]
+     {\scriptsize $s$ = médiane des $q$ $\cdot$ $R$ lissée $\cdot$ poids $\omega$ $\cdot$ $w_{t+1}$}};
+
+  % Blockchain
+  \node[bloc]  (b2) at (1.6,-7.2) {Bloc $t-2$};
+  \node[bloc]  (b1) at (4.6,-7.2) {Bloc $t-1$};
+  \node[blocb] (b0) at (7.6,-7.2) {Bloc $t$};
+  \begin{scope}[on background layer]
+    \node[draw=grisbord, rounded corners=4pt, fill=white,
+          fit=(b2)(b0), inner xsep=1.0cm, inner ysep=8pt, yshift=6pt,
+          label={[anchor=north west, font=\small\bfseries, yshift=-1pt]north west:Blockchain de consortium}]
+          (chain) {};
+  \end{scope}
+  \draw[fleche] (b2) -- (b1);
+  \draw[fleche] (b1) -- (b0);
+
+  % Flèches véhicules -> RSU
+  \draw[fleche] (v1.south) -- node[right, lab] {$\Delta_k$ + empreinte} (v1.south |- cons.north);
+  \draw[fleche] (v2.south) -- (v2.south |- cons.north);
+  \draw[fleche] (vk.south) -- (vk.south |- cons.north);
+
+  % RSU -> agrégation
+  \draw[fleche] (cons.south -| agg.north) -- node[right, lab] {scores diffusés entre RSU} (agg.north);
+
+  % Agrégation -> blockchain
+  \draw[fleche] (agg.south) -- node[right, lab] {bloc $t$ soumis au vote des RSU} (agg.south |- chain.north);
+
+  % Retour w_{t+1}
+  \draw[fleche] (agg.east) -- ++(4.0,0) coordinate (c1)
+        |- node[pos=0.25, right, lab, align=left] {$w_{t+1}$\\diffusé} (vk.east);
+\end{tikzpicture}
+
+\vspace{4pt}
+{\scriptsize\color{gray!70!black} Bloc $t$ : empreintes des $\Delta_k$,
+scores $q$, réputations $R$, poids $\omega$, empreinte de $w_{t+1}$,
+empreinte du bloc $t-1$.}
+\caption{Architecture proposée : véhicules, RSU validatrices et blockchain
+de consortium}
+\label{fig:archi}
+\end{figure}
+
+\section{Modèle de menace}
+
+\begin{itemize}
+  \item Une fraction $f < 50\pc$ des véhicules est malveillante. Ils peuvent
+        retourner les étiquettes de leurs données (par exemple
+        \enquote{limitation 30} vers \enquote{limitation 80}) ou envoyer des
+        mises à jour aléatoires ou amplifiées.
+  \item Moins d'un tiers des RSU peuvent être compromises, hypothèse
+        classique des protocoles de consensus byzantins de type
+        PBFT~\cite{pbft}.
+  \item Les jeux de validation des RSU honnêtes sont propres. Les RSU ne
+        voient jamais les images des véhicules.
+  \item \textbf{Hors périmètre :} attaques adaptatives qui connaissent le
+        mécanisme de réputation, collusion de véhicules et de RSU. Elles sont
+        listées en perspectives.
+\end{itemize}
+
+\section{Score de qualité d'une mise à jour}
+
+À chaque tour $t$, la RSU $v$ applique la mise à jour du véhicule $k$ au
+modèle global, puis mesure la précision équilibrée par classe (moyenne des
+rappels sur les 43 classes) sur $D_v$. La précision équilibrée est choisie
+plutôt que la précision globale, car le retournement d'étiquettes dégrade
+surtout une ou deux classes. Le score est normalisé par le meilleur véhicule
+du tour :
+\begin{equation}
+  q_{k,t}^{v} = \frac{\BAcc_v\!\left(w_t + \Delta_k\right)}
+                     {\max_{j \in S_t} \BAcc_v\!\left(w_t + \Delta_j\right)}
+  \in [0, 1].
+  \label{eq:score}
+\end{equation}
+
+Le score retenu est la médiane des scores des $V$ validatrices, ce qui
+neutralise une minorité de RSU malhonnêtes :
+\begin{equation}
+  s_{k,t} = \operatorname*{median}_{v = 1,\dots,V} \; q_{k,t}^{v}.
+  \label{eq:median}
+\end{equation}
+
+\section{Réputation cumulée}
+
+Un tour isolé est bruité : un véhicule honnête aux données atypiques peut
+obtenir un score faible. La réputation lisse donc les scores dans le temps,
+avec une pénalité asymétrique : elle se gagne lentement et se perd vite.
+\begin{equation}
+  R_{k,t} =
+  \begin{cases}
+    \lambda_{+}\, R_{k,t-1} + (1 - \lambda_{+})\, s_{k,t}
+      & \text{si } s_{k,t} \geq R_{k,t-1}, \\[4pt]
+    \lambda_{-}\, R_{k,t-1} + (1 - \lambda_{-})\, s_{k,t}
+      & \text{sinon,}
+  \end{cases}
+  \qquad \lambda_{+} > \lambda_{-}.
+  \label{eq:reputation}
+\end{equation}
+
+Un nouveau véhicule démarre avec une réputation neutre $R_0 = 0{,}5$. Nous
+proposons comme valeurs initiales $\lambda_{+} = 0{,}9$ et
+$\lambda_{-} = 0{,}5$, à ajuster expérimentalement.
+
+\section{Agrégation pondérée}
+
+Le poids d'un véhicule combine la taille de son jeu de données, comme dans
+FedAvg, et sa réputation. Un seuil $\theta$ exclut les véhicules durablement
+suspects :
+\begin{equation}
+  \omega_{k,t} =
+  \frac{n_k\, R_{k,t}^{\gamma}\, \mathbb{1}\!\left[R_{k,t} \geq \theta\right]}
+       {\sum_{j \in S_t} n_j\, R_{j,t}^{\gamma}\,
+        \mathbb{1}\!\left[R_{j,t} \geq \theta\right]},
+  \qquad
+  w_{t+1} = w_t + \sum_{k \in S_t} \omega_{k,t}\, \Delta_k .
+  \label{eq:poids}
+\end{equation}
+
+L'exposant $\gamma$ règle la sévérité : $\gamma = 0$ redonne FedAvg, un
+$\gamma$ élevé concentre le poids sur les véhicules les plus fiables. Les
+véhicules exclus continuent d'être évalués et peuvent regagner leur
+réputation, ce qui évite d'exclure définitivement un véhicule honnête.
+
+\section{Rôle de la blockchain}
+
+Chaque bloc du tour $t$ contient : l'empreinte SHA-256 de chaque mise à
+jour, les scores $q$ de chaque RSU, les réputations $R$ et les poids
+$\omega$ qui en découlent, l'empreinte du modèle $w_{t+1}$, sa précision de
+validation et l'empreinte du bloc précédent. Le bloc n'est ajouté que s'il
+est approuvé par une majorité qualifiée des RSU.
+
+La blockchain apporte ainsi trois garanties que n'offre pas un serveur
+central :
+
+\begin{enumerate}
+  \item \textbf{Réputation infalsifiable :} un agrégateur ne peut pas
+        modifier en silence le poids d'un véhicule, ni réécrire l'historique
+        pour blanchir un attaquant.
+  \item \textbf{Agrégation vérifiable :} toute RSU recalcule $\omega$ et
+        $w_{t+1}$ à partir du bloc et rejette un modèle incohérent.
+  \item \textbf{Traçabilité :} en cas d'incident, on identifie a posteriori
+        quels véhicules ont contribué à chaque version du modèle déployé.
+\end{enumerate}
+
+\section{Algorithme}
+
+L'algorithme 1 résume le déroulement d'un tour $t$.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\begin{minipage}{0.92\textwidth}
+\vspace{4pt}
+\textbf{Algorithme 1} --- Tour $t$ de l'agrégation pondérée par la réputation
+\vspace{2pt}\hrule\vspace{4pt}
+\begin{enumerate}[leftmargin=*,label=\arabic*:]
+  \item Le consortium publie $w_t$ et la liste des véhicules sélectionnés
+        $S_t$.
+  \item Chaque véhicule $k \in S_t$ entraîne localement, puis envoie
+        $\Delta_k$ et son empreinte à sa RSU.
+  \item Chaque RSU $v$ calcule $q_{k,t}^{v}$ (éq.~\ref{eq:score}) pour tous
+        les véhicules et diffuse ses scores aux autres RSU.
+  \item Les RSU calculent $s_{k,t}$, puis $R_{k,t}$ et $\omega_{k,t}$
+        (éq.~\ref{eq:median}--\ref{eq:poids}), de façon identique et
+        déterministe.
+  \item Une RSU leader agrège $w_{t+1}$, construit le bloc $t$ et le soumet
+        au vote.
+  \item Chaque RSU vérifie le bloc en recalculant l'agrégation ; le bloc est
+        ajouté si la majorité qualifiée l'approuve.
+  \item $w_{t+1}$ est diffusé aux véhicules pour le tour suivant.
+\end{enumerate}
+\vspace{2pt}
+\end{minipage}}
+\end{figure}
+
+\section{Coût et limites attendues}
+
+Le surcoût principal est l'évaluation : chaque RSU effectue $K$ inférences
+sur $|D_v|$ images par tour. Avec 10 véhicules et 860 images de validation,
+cela représente 8\,600 inférences d'un CNN de 193\,000 paramètres,
+négligeable devant l'entraînement local. Côté réseau, un bloc ne contient
+que des empreintes et des scores, soit quelques kilo-octets, contre
+0,77~Mo par mise à jour.
+
+Deux limites sont attendues. Comme FLTrust, la méthode suppose un jeu de
+validation propre, ce qui est réaliste pour un gestionnaire routier qui
+connaît ses propres panneaux. Les RSU voient les mises à jour individuelles,
+ce qui expose à l'inversion de gradients~\cite{dlg} ; la combinaison avec
+la DP~\cite{abadi} devra donc être évaluée.
+
+% =====================================================================
+%  Chapitre 4
+% =====================================================================
+\chapter{Méthodologie d'évaluation et résultats préliminaires}
+\label{ch:eval}
+\markboth{Méthodologie et résultats}{}
+
+Un prototype fonctionnel existe déjà : il simule le FL sur GTSRB avec
+FedAvg, la médiane, la moyenne tronquée, la DP et un registre blockchain.
+Ses résultats confirment la lacune identifiée au chapitre~\ref{ch:etat}. Ce
+chapitre les présente, puis définit le protocole qui évaluera l'approche
+proposée dans la phase applicative.
+
+\section{Environnement expérimental}
+
+Le tableau~\ref{tab:env} décrit la configuration utilisée. La normalisation
+de groupe remplace la normalisation par lots, dont les statistiques
+glissantes se moyennent mal entre clients non-IID.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Environnement expérimental}
+  \label{tab:env}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Élément} & \textbf{Configuration} \\
+    \midrule
+    Données     & GTSRB~\cite{stallkamp} : 39\,209 images d'entraînement,
+                  12\,630 de test, 43 classes, redimensionnées en
+                  $32 \times 32$ \\
+    Modèle      & CNN à normalisation de groupe, 193\,000 paramètres
+                  (0,77~Mo) \\
+    FL          & 10 véhicules, 20 tours, 1 époque locale, Adam (taux
+                  $10^{-3}$), lots de 32 \\
+    Répartition & IID, ou non-IID par loi de Dirichlet
+                  $\alpha = 0{,}3$~\cite{hsu} \\
+    DP          & Écrêtage $L_2$ à 2,0 et bruit gaussien de multiplicateur
+                  $\sigma \in \{0{,}002 ; 0{,}005 ; 0{,}01\}$ \\
+    Blockchain  & Un bloc par tour, preuve de travail de difficulté 3,
+                  3 RSU validatrices \\
+    Outils      & Python, PyTorch, Streamlit pour la démonstration \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Résultats préliminaires sans attaque}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Résultats préliminaires sans attaque}
+  \label{tab:sansattaque}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Expérience} & \textbf{Précision finale} &
+    \textbf{Données envoyées} \\
+    \midrule
+    Centralisé (10 époques)            & 94,0\pc{} (meilleure : 95,3\pc) & 81,8~Mo d'images brutes \\
+    FedAvg, IID                         & 94,7\pc & 309,4~Mo \\
+    FedAvg, non-IID ($\alpha = 0{,}3$)  & 93,5\pc & 309,4~Mo \\
+    FedAvg, non-IID, 3 époques locales  & 95,8\pc & 309,4~Mo \\
+    Sélection de 5 véhicules sur 10 par tour & 94,6\pc & 154,7~Mo \\
+    DP faible ($\sigma = 0{,}002$)      & 94,8\pc & 309,4~Mo \\
+    DP forte ($\sigma = 0{,}01$)        & 93,8\pc & 309,4~Mo \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Le tableau~\ref{tab:sansattaque} montre que le FL atteint la précision du
+centralisé sans qu'aucune image ne quitte un véhicule. L'hétérogénéité
+non-IID coûte environ 1,2 point, compensé par davantage d'entraînement
+local. La sélection de clients divise la communication par deux pour
+0,1 point de précision. Une DP forte coûte environ 1 point.
+
+\section{Résultats préliminaires sous attaque}
+
+Deux attaques ont été simulées. Dans le \emph{retournement d'étiquettes},
+3 véhicules sur 10 remplacent chaque étiquette $y$ par $42 - y$. Dans
+l'\emph{attaque par mises à jour aléatoires}, 2 véhicules sur 10 envoient un
+bruit gaussien de norme cinq fois supérieure à leur vraie mise à jour. La
+figure~\ref{fig:attaques} présente les résultats.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    xbar, bar width=9pt, bar shift=0pt,
+    width=9cm, height=7.5cm,
+    scale only axis=false,
+    xmin=0, xmax=100,
+    xtick={0,25,50,75,100},
+    xticklabel={\pgfmathprintnumber{\tick}\,\%},
+    xmajorgrids, grid style={gray!25},
+    y dir=reverse,
+    ymin=-1.3, ymax=5.1,
+    ytick={0,1,2,3.6,4.6},
+    yticklabels={{FedAvg},{Médiane},{Moyenne tronquée (20\,\%)},{FedAvg},{Médiane}},
+    yticklabel style={font=\small},
+    xticklabel style={font=\small},
+    axis line style={draw=none},
+    tick style={draw=none},
+    clip=false,
+  ]
+  \addplot[fill=gris, draw=none] coordinates {(90.9,0) (90.1,2) (2.8,3.6)};
+  \addplot[fill=bleu, draw=none] coordinates {(87.6,1) (94.1,4.6)};
+  \draw[dashed, gray] (axis cs:94.7,-1.0) -- (axis cs:94.7,5.0);
+  \node[font=\scriptsize, gray!70!black, anchor=south east] at (axis cs:100,-1.0)
+       {Sans attaque (FedAvg) : 94,7\,\%};
+  \node[font=\small, anchor=west] at (axis cs:103,0) {90,9\,\%};
+  \node[font=\small, anchor=west] at (axis cs:103,2) {90,1\,\%};
+  \node[font=\small, anchor=west] at (axis cs:103,3.6) {2,8\,\%};
+  \node[font=\small\bfseries, anchor=west] at (axis cs:103,1) {87,6\,\%};
+  \node[font=\small\bfseries, anchor=west] at (axis cs:103,4.6) {94,1\,\%};
+  \node[font=\small\bfseries, anchor=west] at (axis cs:-60,-0.75)
+       {Retournement d'étiquettes $\cdot$ 3 véhicules sur 10};
+  \node[font=\small\bfseries, anchor=west] at (axis cs:-60,2.85)
+       {Mises à jour aléatoires $\cdot$ 2 véhicules sur 10};
+\end{axis}
+\end{tikzpicture}
+\caption[Précision finale sous attaque]{La médiane neutralise le bruit
+aléatoire mais aggrave le retournement d'étiquettes. Précision finale sur le
+jeu de test GTSRB (10 véhicules, 20 tours, données IID, une graine).}
+\label{fig:attaques}
+\end{figure}
+
+Les mises à jour aléatoires font s'effondrer FedAvg à 2,8\pc, pire que le
+hasard, et la médiane les neutralise complètement. Le retournement
+d'étiquettes coûte environ 4 points à FedAvg, et la médiane fait pire
+(87,6\pc) : en écartant les valeurs extrêmes, elle jette aussi de
+l'information honnête sans reconnaître des mises à jour malveillantes qui
+restent plausibles. Ce résultat motive directement notre approche :
+\emph{l'agrégation robuste statistique défend contre les valeurs aberrantes,
+pas contre des mensonges vraisemblables.}
+
+Le registre blockchain détecte quant à lui toute modification d'un bloc
+passé : changer la précision du bloc 3 casse son empreinte, et recalculer
+cette empreinte casse la preuve de travail et le lien avec le bloc 4. Il ne
+protège cependant pas le modèle contre l'empoisonnement, ce que l'approche
+proposée corrige.
+
+\section{Plan expérimental pour l'approche proposée}
+
+L'approche sera évaluée selon trois hypothèses :
+
+\begin{itemize}
+  \item[\textbf{H1 :}] face au retournement d'étiquettes, l'agrégation
+        pondérée par la réputation obtient une meilleure précision que
+        FedAvg, la médiane et la moyenne tronquée.
+  \item[\textbf{H2 :}] en données non-IID, elle exclut moins de véhicules
+        honnêtes que les défenses statistiques.
+  \item[\textbf{H3 :}] son surcoût en calcul et en stockage reste faible
+        devant celui de l'entraînement.
+\end{itemize}
+
+Les métriques retenues sont les suivantes :
+
+\begin{itemize}
+  \item Précision globale et précision équilibrée sur le jeu de test GTSRB.
+  \item Taux de réussite de l'attaque ciblée : part des panneaux
+        \enquote{limitation 30} classés \enquote{limitation 80}.
+  \item Taux de faux positifs : part des véhicules honnêtes exclus
+        ($R < \theta$) au moins une fois.
+  \item Délai de détection : nombre de tours avant qu'un attaquant passe sous
+        le seuil $\theta$.
+  \item Surcoût : temps d'évaluation par tour sur les RSU et taille de la
+        chaîne.
+\end{itemize}
+
+Chaque configuration sera répétée avec 5 graines aléatoires. Les résultats
+seront présentés en moyenne $\pm$ écart-type, et les comparaisons
+principales testées par un test de Wilcoxon apparié. Le
+tableau~\ref{tab:plan} liste les facteurs étudiés.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Facteurs et niveaux du plan expérimental}
+  \label{tab:plan}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}X@{}}
+    \toprule
+    \textbf{Facteur} & \textbf{Niveaux testés} \\
+    \midrule
+    Proportion de véhicules malveillants & 0\pc, 10\pc, 20\pc, 30\pc, 40\pc \\
+    Attaque & Retournement total ($y \to 42 - y$), retournement ciblé
+              (limitation 30 $\to$ limitation 80), mises à jour aléatoires,
+              mises à jour amplifiées \\
+    Hétérogénéité & IID ; Dirichlet $\alpha \in \{1{,}0 ; 0{,}3 ; 0{,}1\}$ \\
+    Agrégation & FedAvg, médiane, moyenne tronquée, Krum~\cite{krum},
+                 FLTrust~\cite{fltrust}, réputation (proposée) \\
+    Paramètres de la réputation & $\gamma \in \{1, 2, 4\}$,
+                 $\theta \in \{0{,}2 ; 0{,}4\}$, taille de
+                 $D_v \in \{5, 20\}$ images par classe \\
+    RSU compromises & 0 sur 3, 1 sur 3 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Menaces à la validité}
+
+La simulation tourne dans un seul processus, sans réseau réel ni mobilité
+des véhicules. Le registre est une blockchain pédagogique, pas un
+déploiement Hyperledger Fabric ou Ethereum. GTSRB ne contient que des
+panneaux allemands, prises de vue de jour pour l'essentiel. Enfin, la DP est
+paramétrée par un multiplicateur de bruit sans calcul formel du budget
+$(\varepsilon, \delta)$. Ces limites seront rappelées dans l'interprétation
+des résultats.
+
+% =====================================================================
+%  Conclusion
+% =====================================================================
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+\markboth{Conclusion générale et perspectives}{}
+
+Ce travail a montré que l'apprentissage fédéré atteint, sur la
+reconnaissance de panneaux, la précision d'un entraînement centralisé
+(94,7\pc{} contre 94,0\pc) sans qu'aucune image ne quitte les véhicules.
+L'état de l'art et nos expériences préliminaires révèlent toutefois une
+faiblesse : les défenses statistiques protègent contre des mises à jour
+aberrantes, pas contre des mises à jour plausibles comme celles du
+retournement d'étiquettes. La médiane, qui sauve le modèle face au bruit
+aléatoire (94,1\pc{} contre 2,8\pc), dégrade la précision face à ce
+retournement (87,6\pc{} contre 90,9\pc{} pour FedAvg).
+
+Nous avons proposé une agrégation pondérée par la réputation, dans laquelle
+les RSU évaluent chaque mise à jour, cumulent ces évaluations dans une
+réputation asymétrique et l'enregistrent sur une blockchain de consortium.
+La blockchain y passe d'un rôle de simple registre à celui d'élément de la
+défense : elle rend la réputation infalsifiable et l'agrégation vérifiable
+par tous les membres du consortium.
+
+La phase applicative du projet implémentera ce mécanisme dans le prototype
+existant et exécutera le plan expérimental du chapitre~\ref{ch:eval}.
+Plusieurs perspectives prolongent ce travail :
+
+\begin{itemize}
+  \item \textbf{Attaques adaptatives :} un attaquant qui connaît le mécanisme
+        peut se comporter honnêtement pour bâtir sa réputation, puis
+        attaquer. La pénalité asymétrique limite ce scénario, qui reste à
+        mesurer.
+  \item \textbf{Confidentialité :} combiner la réputation avec une DP à
+        budget $(\varepsilon, \delta)$ formel, ou avec une agrégation
+        sécurisée qui masque les mises à jour individuelles aux RSU.
+  \item \textbf{Passage à l'échelle :} remplacer la preuve de travail du
+        prototype par un consensus de consortium de type PBFT~\cite{pbft},
+        puis déployer sur Hyperledger Fabric avec des centaines de véhicules
+        simulés.
+  \item \textbf{Données réelles :} valider sur des panneaux d'autres pays et
+        dans des conditions dégradées (nuit, pluie), ainsi qu'avec des
+        véhicules intermittents.
+\end{itemize}
+
+% =====================================================================
+%  Bibliographie
+% =====================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Références bibliographiques}
+\markboth{Références bibliographiques}{}
+
+\bibitem{zhang} R.~Zhang, H.~Wang, B.~Li, X.~Cheng et L.~Yang,
+  \enquote{A Survey on Federated Learning in Intelligent Transportation
+  Systems}, arXiv:2403.07444, 2024.
+
+\bibitem{mcmahan} H.~B. McMahan, E.~Moore, D.~Ramage, S.~Hampson et
+  B.~Agüera y~Arcas, \enquote{Communication-Efficient Learning of Deep
+  Networks from Decentralized Data}, \emph{Proc. AISTATS}, PMLR~54,
+  pp.~1273--1282, 2017.
+
+\bibitem{kairouz} P.~Kairouz, H.~B. McMahan \emph{et al.}, \enquote{Advances
+  and Open Problems in Federated Learning}, \emph{Foundations and Trends in
+  Machine Learning}, vol.~14, no.~1--2, pp.~1--210, 2021.
+
+\bibitem{lian} Lian \emph{et al.}, \enquote{Traffic Sign Recognition Using
+  Optimized Federated Learning in Internet of Vehicles}, \emph{IEEE Internet
+  of Things Journal}, vol.~11, no.~4, pp.~6722--6729, 2024.
+
+\bibitem{stallkamp} J.~Stallkamp, M.~Schlipsing, J.~Salmen et C.~Igel,
+  \enquote{Man vs. Computer: Benchmarking Machine Learning Algorithms for
+  Traffic Sign Recognition}, \emph{Neural Networks}, vol.~32,
+  pp.~323--332, 2012.
+
+\bibitem{krum} P.~Blanchard, E.~M. El~Mhamdi, R.~Guerraoui et J.~Stainer,
+  \enquote{Machine Learning with Adversaries: Byzantine Tolerant Gradient
+  Descent}, \emph{Proc. NeurIPS}, 2017.
+
+\bibitem{yin} D.~Yin, Y.~Chen, K.~Ramchandran et P.~Bartlett,
+  \enquote{Byzantine-Robust Distributed Learning: Towards Optimal
+  Statistical Rates}, \emph{Proc. ICML}, PMLR~80, 2018.
+
+\bibitem{bulyan} E.~M. El~Mhamdi, R.~Guerraoui et S.~Rouault, \enquote{The
+  Hidden Vulnerability of Distributed Learning in Byzantium}, \emph{Proc.
+  ICML}, PMLR~80, pp.~3521--3530, 2018.
+
+\bibitem{tolpegin} V.~Tolpegin, S.~Truex, M.~E. Gursoy et L.~Liu,
+  \enquote{Data Poisoning Attacks Against Federated Learning Systems},
+  \emph{Proc. ESORICS}, 2020.
+
+\bibitem{fang} M.~Fang, X.~Cao, J.~Jia et N.~Gong, \enquote{Local Model
+  Poisoning Attacks to Byzantine-Robust Federated Learning}, \emph{Proc.
+  USENIX Security}, pp.~1605--1622, 2020.
+
+\bibitem{bagdasaryan} E.~Bagdasaryan, A.~Veit, Y.~Hua, D.~Estrin et
+  V.~Shmatikov, \enquote{How To Backdoor Federated Learning}, \emph{Proc.
+  AISTATS}, PMLR~108, pp.~2938--2948, 2020.
+
+\bibitem{shejwalkar} V.~Shejwalkar, A.~Houmansadr, P.~Kairouz et D.~Ramage,
+  \enquote{Back to the Drawing Board: A Critical Evaluation of Poisoning
+  Attacks on Production Federated Learning}, \emph{Proc. IEEE Symposium on
+  Security and Privacy}, pp.~1354--1371, 2022.
+
+\bibitem{blockfl} H.~Kim, J.~Park, M.~Bennis et S.-L. Kim,
+  \enquote{Blockchained On-Device Federated Learning}, \emph{IEEE
+  Communications Letters}, vol.~24, no.~6, pp.~1279--1283, 2020.
+
+\bibitem{pokhrel} S.~R. Pokhrel et J.~Choi, \enquote{Federated Learning With
+  Blockchain for Autonomous Vehicles: Analysis and Design Challenges},
+  \emph{IEEE Transactions on Communications}, vol.~68, no.~8,
+  pp.~4734--4746, 2020.
+
+\bibitem{lu} Y.~Lu, X.~Huang, K.~Zhang, S.~Maharjan et Y.~Zhang,
+  \enquote{Blockchain Empowered Asynchronous Federated Learning for Secure
+  Data Sharing in Internet of Vehicles}, \emph{IEEE Transactions on
+  Vehicular Technology}, vol.~69, no.~4, pp.~4298--4311, 2020.
+
+\bibitem{dlg} L.~Zhu, Z.~Liu et S.~Han, \enquote{Deep Leakage from
+  Gradients}, \emph{Proc. NeurIPS}, 2019.
+
+\bibitem{abadi} M.~Abadi, A.~Chu, I.~Goodfellow, H.~B. McMahan, I.~Mironov,
+  K.~Talwar et L.~Zhang, \enquote{Deep Learning with Differential Privacy},
+  \emph{Proc. ACM CCS}, pp.~308--318, 2016.
+
+\bibitem{hsu} T.-M.~H. Hsu, H.~Qi et M.~Brown, \enquote{Measuring the
+  Effects of Non-Identical Data Distribution for Federated Visual
+  Classification}, \emph{NeurIPS Workshop on Federated Learning}, 2019.
+
+\bibitem{fedprox} T.~Li, A.~K. Sahu, M.~Zaheer, M.~Sanjabi, A.~Talwalkar et
+  V.~Smith, \enquote{Federated Optimization in Heterogeneous Networks},
+  \emph{Proc. MLSys}, 2020.
+
+\bibitem{fltrust} X.~Cao, M.~Fang, J.~Liu et N.~Z. Gong, \enquote{FLTrust:
+  Byzantine-robust Federated Learning via Trust Bootstrapping}, \emph{Proc.
+  NDSS}, 2021.
+
+\bibitem{foolsgold} C.~Fung, C.~J.~M. Yoon et I.~Beschastnikh, \enquote{The
+  Limitations of Federated Learning in Sybil Settings}, \emph{Proc. RAID},
+  2020.
+
+\bibitem{kang2019} J.~Kang, Z.~Xiong, D.~Niyato, S.~Xie et J.~Zhang,
+  \enquote{Incentive Mechanism for Reliable Federated Learning: A Joint
+  Optimization Approach to Combining Reputation and Contract Theory},
+  \emph{IEEE Internet of Things Journal}, vol.~6, no.~6,
+  pp.~10700--10714, 2019.
+
+\bibitem{kang2020} J.~Kang, Z.~Xiong, D.~Niyato, Y.~Zou, Y.~Zhang et
+  M.~Guizani, \enquote{Reliable Federated Learning for Mobile Networks},
+  \emph{IEEE Wireless Communications}, vol.~27, no.~2, pp.~72--80, 2020.
+
+\bibitem{mun} H.~Mun, K.~Han, H.~K. Yeun, E.~Damiani et D.~Puthal,
+  \enquote{Emerging Blockchain and Reputation Management in Federated
+  Learning: Enhanced Security and Reliability for Internet of Vehicles
+  (IoV)}, \emph{IEEE Transactions on Vehicular Technology}, vol.~74, no.~2,
+  pp.~1893--1908, 2025.
+
+\bibitem{pbft} M.~Castro et B.~Liskov, \enquote{Practical Byzantine Fault
+  Tolerance}, \emph{Proc. USENIX OSDI}, pp.~173--186, 1999.
+
+\bibitem{nakamoto} S.~Nakamoto, \enquote{Bitcoin: A Peer-to-Peer Electronic
+  Cash System}, 2008.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,15 @@
+[clean_noniid_fltrust] round  1/15  acc=0.0817  asr=0.000  loss=3.529  clients=10  comm=15.5MB
+[clean_noniid_fltrust] round  2/15  acc=0.2220  asr=0.012  loss=3.066  clients=10  comm=30.9MB
+[clean_noniid_fltrust] round  3/15  acc=0.2747  asr=0.006  loss=2.504  clients=10  comm=46.4MB
+[clean_noniid_fltrust] round  4/15  acc=0.3403  asr=0.006  loss=2.116  clients=10  comm=61.9MB
+[clean_noniid_fltrust] round  5/15  acc=0.4260  asr=0.006  loss=1.824  clients=10  comm=77.4MB
+[clean_noniid_fltrust] round  6/15  acc=0.4903  asr=0.012  loss=1.611  clients=10  comm=92.8MB
+[clean_noniid_fltrust] round  7/15  acc=0.5577  asr=0.006  loss=1.430  clients=10  comm=108.3MB
+[clean_noniid_fltrust] round  8/15  acc=0.6163  asr=0.006  loss=1.240  clients=10  comm=123.8MB
+[clean_noniid_fltrust] round  9/15  acc=0.6273  asr=0.000  loss=1.110  clients=10  comm=139.2MB
+[clean_noniid_fltrust] round 10/15  acc=0.7067  asr=0.006  loss=0.954  clients=10  comm=154.7MB
+[clean_noniid_fltrust] round 11/15  acc=0.7260  asr=0.006  loss=0.845  clients=10  comm=170.2MB
+[clean_noniid_fltrust] round 12/15  acc=0.7660  asr=0.006  loss=0.748  clients=10  comm=185.7MB
+[clean_noniid_fltrust] round 13/15  acc=0.7937  asr=0.006  loss=0.670  clients=10  comm=201.1MB
+[clean_noniid_fltrust] round 14/15  acc=0.8113  asr=0.000  loss=0.609  clients=10  comm=216.6MB
+[clean_noniid_fltrust] round 15/15  acc=0.8287  asr=0.000  loss=0.551  clients=10  comm=232.1MB

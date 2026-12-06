@@ -1,0 +1,20 @@
+[lf20_iid_reputation] round  1/15  acc=0.0330  asr=0.000  loss=3.694  clients=10  comm=15.5MB  excluded=[]
+[lf20_iid_reputation] round  2/15  acc=0.0487  asr=0.000  loss=3.620  clients=10  comm=30.9MB  excluded=['vehicle-2', 'vehicle-3', 'vehicle-5', 'vehicle-8']
+[lf20_iid_reputation] round  3/15  acc=0.3437  asr=0.000  loss=2.478  clients=10  comm=46.4MB  excluded=[]
+[lf20_iid_reputation] round  4/15  acc=0.3650  asr=0.000  loss=2.049  clients=10  comm=61.9MB  excluded=['vehicle-0']
+[lf20_iid_reputation] round  5/15  acc=0.3920  asr=0.000  loss=1.950  clients=10  comm=77.4MB  excluded=['vehicle-0']
+[lf20_iid_reputation] round  6/15  acc=0.4520  asr=0.000  loss=1.780  clients=10  comm=92.8MB  excluded=['vehicle-0']
+[lf20_iid_reputation] round  7/15  acc=0.5027  asr=0.000  loss=1.636  clients=10  comm=108.3MB  excluded=['vehicle-0', 'vehicle-7', 'vehicle-8']
+Traceback (most recent call last):
+  File "C:\Users\Maryem\Desktop\chainbi\run_research.py", line 179, in <module>
+    main()
+  File "C:\Users\Maryem\Desktop\chainbi\run_research.py", line 151, in main
+    run_one(args.exp, args.seed, args.rounds)
+  File "C:\Users\Maryem\Desktop\chainbi\run_research.py", line 97, in run_one
+    model, hist, ledger = run_federated(cfg, train_ds, test_ds)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maryem\Desktop\chainbi\fl_its\server.py", line 176, in run_federated
+    ledger.add_round(rnd, hashes, model_hash(global_w), acc, validate_fn=validate,
+  File "C:\Users\Maryem\Desktop\chainbi\fl_its\blockchain.py", line 65, in add_round
+    raise RuntimeError(f"Round {rnd} rejected by validators")
+RuntimeError: Round 8 rejected by validators

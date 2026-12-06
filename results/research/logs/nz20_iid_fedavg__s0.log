@@ -1,0 +1,15 @@
+[nz20_iid_fedavg] round  1/15  acc=0.0300  asr=0.000  loss=5787.437  clients=10  comm=15.5MB
+[nz20_iid_fedavg] round  2/15  acc=0.0370  asr=0.000  loss=218145.627  clients=10  comm=30.9MB
+[nz20_iid_fedavg] round  3/15  acc=0.0090  asr=0.000  loss=899384.640  clients=10  comm=46.4MB
+[nz20_iid_fedavg] round  4/15  acc=0.0090  asr=0.000  loss=1686179.499  clients=10  comm=61.9MB
+[nz20_iid_fedavg] round  5/15  acc=0.0327  asr=0.023  loss=1106801.632  clients=10  comm=77.4MB
+[nz20_iid_fedavg] round  6/15  acc=0.0417  asr=0.409  loss=1865237.696  clients=10  comm=92.8MB
+[nz20_iid_fedavg] round  7/15  acc=0.0303  asr=0.632  loss=2067977.259  clients=10  comm=108.3MB
+[nz20_iid_fedavg] round  8/15  acc=0.0140  asr=0.000  loss=3115476.565  clients=10  comm=123.8MB
+[nz20_iid_fedavg] round  9/15  acc=0.0387  asr=0.509  loss=3481247.573  clients=10  comm=139.2MB
+[nz20_iid_fedavg] round 10/15  acc=0.0583  asr=0.000  loss=5698462.976  clients=10  comm=154.7MB
+[nz20_iid_fedavg] round 11/15  acc=0.0163  asr=0.000  loss=6185039.104  clients=10  comm=170.2MB
+[nz20_iid_fedavg] round 12/15  acc=0.0547  asr=0.000  loss=5947980.629  clients=10  comm=185.7MB
+[nz20_iid_fedavg] round 13/15  acc=0.0590  asr=0.000  loss=10268068.181  clients=10  comm=201.1MB
+[nz20_iid_fedavg] round 14/15  acc=0.0343  asr=0.000  loss=7981140.992  clients=10  comm=216.6MB
+[nz20_iid_fedavg] round 15/15  acc=0.0280  asr=0.000  loss=11501514.581  clients=10  comm=232.1MB

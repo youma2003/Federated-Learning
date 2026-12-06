@@ -1,0 +1,15 @@
+[sl30_iid_fedavg] round  1/15  acc=0.0687  asr=0.000  loss=3.467  clients=10  comm=15.5MB
+[sl30_iid_fedavg] round  2/15  acc=0.3067  asr=0.006  loss=2.661  clients=10  comm=30.9MB
+[sl30_iid_fedavg] round  3/15  acc=0.4107  asr=0.006  loss=2.041  clients=10  comm=46.4MB
+[sl30_iid_fedavg] round  4/15  acc=0.4920  asr=0.006  loss=1.715  clients=10  comm=61.9MB
+[sl30_iid_fedavg] round  5/15  acc=0.5620  asr=0.012  loss=1.462  clients=10  comm=77.4MB
+[sl30_iid_fedavg] round  6/15  acc=0.6357  asr=0.018  loss=1.244  clients=10  comm=92.8MB
+[sl30_iid_fedavg] round  7/15  acc=0.6913  asr=0.012  loss=1.046  clients=10  comm=108.3MB
+[sl30_iid_fedavg] round  8/15  acc=0.3320  asr=0.000  loss=2.779  clients=10  comm=123.8MB
+[sl30_iid_fedavg] round  9/15  acc=0.7393  asr=0.000  loss=1.052  clients=10  comm=139.2MB
+[sl30_iid_fedavg] round 10/15  acc=0.6947  asr=0.000  loss=1.210  clients=10  comm=154.7MB
+[sl30_iid_fedavg] round 11/15  acc=0.7597  asr=0.000  loss=0.956  clients=10  comm=170.2MB
+[sl30_iid_fedavg] round 12/15  acc=0.7767  asr=0.000  loss=0.902  clients=10  comm=185.7MB
+[sl30_iid_fedavg] round 13/15  acc=0.7913  asr=0.000  loss=0.832  clients=10  comm=201.1MB
+[sl30_iid_fedavg] round 14/15  acc=0.8020  asr=0.000  loss=0.753  clients=10  comm=216.6MB
+[sl30_iid_fedavg] round 15/15  acc=0.8113  asr=0.000  loss=0.690  clients=10  comm=232.1MB
