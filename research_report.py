@@ -157,18 +157,19 @@ def fig_reputation(runs, name, title, fname):
 
 
 def fig_sweep(S):
+    # the 10/20/40 % points have one seed: every point of the curve uses seed 0, so they are comparable
     fig, ax = plt.subplots(figsize=(7, 4))
-    for a in ["fedavg", "median", "fltrust", "reputation"]:
+    for a in ["fedavg", "median", "reputation"]:
         xs, ys = [], []
         for k, pre in [(0, "clean_iid"), (10, "lf10_iid"), (20, "lf20_iid"), (30, "lf30_iid"), (40, "lf40_iid")]:
-            n = f"{pre}_{a}"
-            if n in S and S[n].get("accuracy"):
+            p = RUNS / f"{pre}_{a}__s0.json"
+            if p.exists():
                 xs.append(k)
-                ys.append(S[n]["accuracy"][0] * 100)
+                ys.append(json.loads(p.read_text())["final"]["accuracy"] * 100)
         ax.plot(xs, ys, marker="o", label=AGG_FR[a], color=ACCENT if a == "reputation" else None,
                 lw=2.5 if a == "reputation" else 1.3)
     ax.set(xlabel="Proportion de véhicules malveillants (%)", ylabel="Précision finale (%)",
-           title="Robustesse selon la proportion d'attaquants (retournement, IID)")
+           title="Robustesse selon la proportion d'attaquants (retournement, IID, graine 0)")
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()

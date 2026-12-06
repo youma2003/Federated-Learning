@@ -87,10 +87,11 @@ if page == "Présentation":
 La médiane et la moyenne tronquée écartent les mises à jour *aberrantes*, mais pas les mises à jour *plausibles*.
 
 **Méthode proposée.**
-1. Trois **RSU** (unités de bord de route) notent chaque mise à jour sur un petit jeu de validation propre.
+1. Chaque mise à jour est **écrêtée** à la norme médiane du tour, puis trois **RSU** (unités de bord de route)
+   la notent sur un petit jeu de validation propre (influence *leave-one-out*).
 2. Le score retenu est la **médiane** des trois notes : une RSU compromise ne suffit pas.
 3. La **réputation** cumule les scores : elle se gagne lentement et se perd vite.
-4. Le poids d'agrégation d'un véhicule est proportionnel à **n·R^γ**, et il est exclu si **R < θ**.
+4. Le poids d'agrégation d'un véhicule est proportionnel à **n·R^γ·s** (s = score du tour), et il est exclu si **R < θ**.
 5. Scores, réputations et poids sont écrits dans un **bloc** que chaque RSU recalcule avant de voter.
 """)
     with c2:
@@ -100,7 +101,7 @@ digraph G { rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#f4f
   V [label="Véhicules 1..K\\nentraînement local\\n(images privées)"];
   subgraph cluster_rsu { label="Consortium de RSU"; style="rounded"; color="#aaa"; fontname="Helvetica";
     R1 [label="RSU 1\\nscore q"]; R2 [label="RSU 2\\nscore q"]; R3 [label="RSU 3\\nscore q"]; }
-  A [label="Médiane des scores → réputation R\\npoids ω ∝ n·R^γ · 1[R ≥ θ]\\nagrégation w(t+1)", fillcolor="#dfe9fb", color="#2f6fd6"];
+  A [label="Médiane des scores → réputation R\\npoids ω ∝ n·R^γ·s · 1[R ≥ θ]\\nagrégation w(t+1)", fillcolor="#dfe9fb", color="#2f6fd6"];
   B [label="Bloc t\\nempreintes · scores · R · ω · hash(w)\\nvote des RSU", fillcolor="#dfe9fb", color="#2f6fd6"];
   V -> R1 [label="Δk"]; V -> R2; V -> R3; R1 -> A; R2 -> A; R3 -> A; A -> B; B -> V [label="w(t+1)", constraint=false];
 }""")
@@ -339,7 +340,7 @@ elif page == "Simulation en direct":
     n_mal = c3.slider("Véhicules malveillants (sur 10)", 0, 4, 3)
     c4, c5, c6 = st.columns(3)
     part = c4.selectbox("Données", ["iid", "dirichlet"], format_func=lambda p: "IID" if p == "iid" else "non-IID (α = 0,3)")
-    rounds = c5.slider("Tours", 3, 15, 8)
+    rounds = c5.slider("Tours", 3, 15, 12)
     gamma = c6.slider("Sévérité γ (réputation)", 0.0, 4.0, 2.0, 0.5)
     if st.button("Lancer", type="primary"):
         @st.cache_resource

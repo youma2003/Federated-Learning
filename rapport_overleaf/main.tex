@@ -1,0 +1,839 @@
+% =====================================================================
+%  Rapport de projet de recherche (version Overleaf, 15 pages maximum)
+%  Apprentissage fédéré sécurisé par blockchain pour la reconnaissance
+%  des panneaux de signalisation
+%  Compilation : pdfLaTeX (Overleaf : Menu > Compiler = pdfLaTeX)
+%  Les images sont dans le dossier figures/
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Langue et encodage ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.1cm,bottom=2.1cm,left=2.2cm,right=2.2cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.04}
+\setlength{\parskip}{3pt}
+
+% ---------- Mathématiques, tableaux, figures ----------
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,babel}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Couleurs ----------
+\definecolor{bleu}{HTML}{1D4ED8}
+\definecolor{bleuclair}{HTML}{DBEAFE}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{orangeclair}{HTML}{FFEDD5}
+\definecolor{vert}{HTML}{15803D}
+\definecolor{vertclair}{HTML}{DCFCE7}
+\definecolor{grisfond}{HTML}{F3F4F6}
+\definecolor{grisbord}{HTML}{9CA3AF}
+
+% ---------- Titres ----------
+\titleformat{\section}{\Large\bfseries\color{bleu!80!black}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}[runin]{\normalsize\bfseries}{}{0em}{}[.]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{0.6em}
+
+% ---------- En-têtes ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Apprentissage fédéré sécurisé par blockchain}
+\fancyhead[R]{\small\itshape Rapport de projet de recherche}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+
+% ---------- Encadré « en bref » ----------
+\newcommand{\enbref}[1]{%
+  \par\smallskip\noindent\fcolorbox{bleu}{bleuclair}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{En bref.} #1}}\par\smallskip}
+
+% ---------- Code ----------
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+  rulecolor=\color{grisbord},backgroundcolor=\color{grisfond},
+  columns=fullflexible,keepspaces=true,showstringspaces=false}
+
+\newcommand{\pc}{\,\%}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  Page de garde
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  {\large [Nom de l'école]\par}
+  \vspace{2pt}
+  {\normalsize Département [Informatique]\par}
+  \vspace{2.8cm}
+  {\Large\scshape Rapport de projet de recherche\par}
+  \vspace{1cm}
+  {\color{bleu}\rule{\textwidth}{1.2pt}}\par\vspace{0.5cm}
+  {\LARGE\bfseries Apprentissage fédéré sécurisé par blockchain pour la
+  reconnaissance des panneaux de signalisation dans les systèmes de
+  transport intelligents\par}
+  \vspace{0.5cm}
+  {\large\itshape Une réputation des véhicules calculée par les unités de
+  bord de route et vérifiée sur la chaîne\par}
+  \vspace{0.4cm}{\color{bleu}\rule{\textwidth}{1.2pt}}\par
+  \vfill
+  \begin{tabular}{ll}
+    \textbf{Réalisé par :} & [Prénom NOM], [Prénom NOM] \\[4pt]
+    \textbf{Encadré par :} & [Pr. Prénom NOM]
+  \end{tabular}
+  \vfill
+  {\large Année universitaire 2026--2027\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  Résumé + sommaire
+% ---------------------------------------------------------------------
+\section*{Résumé}
+L'apprentissage fédéré (FL) permet à des véhicules d'entraîner ensemble un
+modèle de reconnaissance des panneaux sans partager leurs images. Le serveur ne
+voit plus les données : il ne peut donc pas savoir si un véhicule envoie
+volontairement une mise à jour fausse. Partant du survey de Zhang
+\emph{et al.}~\cite{zhang}, nous avons étudié les attaques par empoisonnement et
+les défenses existantes, et montré que la médiane, défense la plus simple,
+échoue contre le retournement d'étiquettes. Nous proposons une agrégation
+pondérée par une \emph{réputation} des véhicules : trois unités de bord de route
+(RSU) mesurent l'influence de chaque mise à jour sur leur propre jeu de
+validation, la réputation se gagne lentement et se perd vite, et chaque tour
+est inscrit dans un bloc que les RSU recalculent avant de le valider. Nous
+avons implémenté le système complet en Python (PyTorch), comparé six règles
+d'agrégation sur le jeu GTSRB au cours de 94 exécutions, et construit un tableau
+de bord de démonstration. Sous 30\pc{} de véhicules malveillants en non-IID, la
+méthode atteint 78,7\pc{} contre 62,0\pc{} pour la médiane, et reste à 84,2\pc{}
+avec 40\pc{} d'attaquants. Ses limites (exclusions à tort, coût de calcul) sont
+discutées.
+
+\noindent\textbf{Mots-clés :} apprentissage fédéré, empoisonnement, réputation,
+blockchain, RSU, GTSRB.
+
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+Les systèmes de transport intelligents (ITS) reposent sur des modèles d'IA
+entraînés à partir des données des véhicules. La reconnaissance des panneaux de
+signalisation en est un exemple critique : lire une \enquote{Limitation 30}
+comme une \enquote{Limitation 80} met directement en danger les usagers. Pour
+apprendre toutes les conditions réelles (météo, éclairage, usure des panneaux),
+il faut les images de très nombreux véhicules ; mais les centraliser pose des
+problèmes de vie privée, de bande passante et de propriété des données.
+
+L'apprentissage fédéré~\cite{mcmahan} répond à ce problème : le modèle va vers
+les données, et seules les mises à jour du modèle remontent. Il crée cependant
+une nouvelle faiblesse, que le survey de Zhang \emph{et al.}~\cite{zhang} range
+parmi les défis ouverts : un véhicule malveillant peut envoyer une mise à jour
+empoisonnée, et le serveur, qui ne voit pas les images, n'a aucun moyen direct
+de le détecter.
+
+\paragraph{Question de recherche.}
+\emph{Une réputation des véhicules, calculée par les RSU et enregistrée sur une
+blockchain de consortium, peut-elle défendre l'apprentissage fédéré contre le
+retournement d'étiquettes, là où l'agrégation robuste statistique échoue ?}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item Une étude des attaques et des défenses, et une expérience préliminaire
+  qui montre l'échec de la médiane face au retournement d'étiquettes.
+  \item Une méthode d'agrégation pondérée par la réputation, notée par trois RSU
+  et vérifiable sur la chaîne.
+  \item Une application complète : simulation FL, quatre attaques, six règles
+  d'agrégation, blockchain, campagne de 94 exécutions et tableau de bord.
+\end{enumerate}
+
+Le rapport comporte deux parties. La partie~I (sections~\ref{sec:survey}
+et~\ref{sec:etat}) présente la recherche ; la partie~II
+(sections~\ref{sec:methode} à~\ref{sec:limites}), la plus développée, décrit
+précisément ce que fait l'application et les résultats obtenus.
+
+% =====================================================================
+\part*{Partie I -- La recherche}
+\addcontentsline{toc}{part}{Partie I -- La recherche}
+% =====================================================================
+
+\section{Le survey de référence et l'apprentissage fédéré}\label{sec:survey}
+
+\subsection{Ce que dit le survey de Zhang \emph{et al.}}
+Le survey~\cite{zhang} décrit un ITS en trois couches : une couche
+\emph{terminale} qui collecte les données (caméras, capteurs embarqués), une
+couche \emph{support} qui transmet et calcule (réseaux véhiculaires, calcul en
+périphérie, cloud) et une couche \emph{applicative} qui rend les services. Il
+étudie trois scénarios d'usage du FL : la prédiction du flux de trafic, la
+\emph{reconnaissance de cibles} (panneaux, piétons, véhicules) et le calcul en
+périphérie. Nous nous plaçons dans le deuxième.
+
+Le survey explique pourquoi l'apprentissage centralisé atteint ses limites
+(confidentialité des images, coût de communication d'un flux vidéo, silos de
+données entre constructeurs) et conclut sur des défis ouverts :
+l'hétérogénéité des données entre véhicules (non-IID), le coût de
+communication, la fuite d'information par les mises à jour~\cite{dlg} et la
+sécurité de l'agrégation face à des participants malveillants. C'est ce dernier
+défi que nous traitons.
+
+\subsection{Le principe de l'apprentissage fédéré : FedAvg}
+L'algorithme de référence, FedAvg~\cite{mcmahan}, répète quatre étapes à chaque
+tour $t$ : (1) le serveur diffuse le modèle global $w^{(t)}$ ; (2) chaque
+véhicule $k$ l'entraîne sur ses $n_k$ images locales ; (3) il renvoie seulement
+sa mise à jour $\Delta_k = w_k - w^{(t)}$ ; (4) le serveur fait la moyenne
+pondérée :
+\begin{equation}
+  w^{(t+1)} = w^{(t)} + \sum_{k} \frac{n_k}{n}\,\Delta_k .
+  \label{eq:fedavg}
+\end{equation}
+C'est comme une classe où chaque élève révise chez lui et n'envoie au
+professeur que sa fiche de résumé, jamais son cahier.
+
+\enbref{Dans l'équation~\eqref{eq:fedavg}, chaque $\Delta_k$ entre dans la
+moyenne avec un poids fixe, quel que soit son contenu. Un seul véhicule qui
+ment influence le modèle de tous.}
+
+\section{Attaques, défenses et lacunes}\label{sec:etat}
+
+\subsection{Les attaques par empoisonnement}
+On distingue l'empoisonnement des \emph{données}, où l'attaquant falsifie ses
+étiquettes puis s'entraîne normalement~\cite{tolpegin}, et l'empoisonnement du
+\emph{modèle}, où il fabrique directement sa mise à jour~\cite{fang}. Le
+retournement d'étiquettes est le plus réaliste : il ne demande aucune
+compétence et produit des mises à jour d'apparence normale. Une variante
+ciblée~\cite{bagdasaryan} ne touche qu'une classe et reste invisible sur la
+précision moyenne.
+
+\subsection{Les défenses existantes}
+\begin{itemize}
+  \item \textbf{Agrégation robuste statistique.} La médiane et la moyenne
+  tronquée coordonnée par coordonnée~\cite{yin}, et Krum~\cite{krum}, qui garde
+  la mise à jour la plus proche des autres. Hypothèse commune : une mise à jour
+  malveillante est une valeur \emph{aberrante}.
+  \item \textbf{Défenses par la confiance.} FLTrust~\cite{fltrust} : le serveur
+  possède un petit jeu de données propre et pondère chaque client par la
+  similarité cosinus avec sa propre mise à jour de référence. Les réputations
+  de Kang \emph{et al.}~\cite{kang2019} servent à sélectionner les
+  participants. Ces méthodes reposent sur un serveur central de confiance.
+  \item \textbf{FL et blockchain.} BlockFL~\cite{blockfl} et les travaux pour
+  les véhicules~\cite{pokhrel,lu,mun} décentralisent et tracent les tours, mais
+  la chaîne sert de registre : elle ne filtre pas les mises à jour.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Synthèse des défenses et de leurs limites.}
+\label{tab:etat}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+\textbf{Approche} & \textbf{Principe} & \textbf{Limite principale} \\
+\midrule
+Médiane, moy. tronquée~\cite{yin} & Estimateur robuste par paramètre & Ne voit pas les mensonges plausibles ; pénalise le non-IID \\
+Krum~\cite{krum} & Garde la mise à jour la plus centrale & Jette l'information des véhicules non-IID \\
+FLTrust~\cite{fltrust} & Similarité avec une référence du serveur & Serveur central de confiance \\
+Réputation~\cite{kang2019,mun} & Sélection ou rémunération & Rarement utilisée comme poids d'agrégation \\
+BlockFL~\cite{blockfl} & La chaîne trace les tours & Ne filtre pas l'empoisonnement \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Expérience préliminaire}
+Avant de proposer une méthode, nous avons testé les défenses classiques sur la
+première version de notre application (toutes les données, 20 tours, IID,
+une graine ; 94,7\pc{} sans attaque). Contre des mises à jour aléatoires
+(2 véhicules sur 10), FedAvg s'effondre à 2,8\pc{} et la médiane neutralise
+l'attaque (94,1\pc{}). Mais contre le retournement d'étiquettes (3 sur 10), la
+médiane fait \emph{pire} que FedAvg sans défense : 87,6\pc{} contre 90,9\pc{}.
+
+\enbref{La médiane défend contre les valeurs aberrantes, pas contre les
+mensonges vraisemblables. Il faut donc juger une mise à jour sur son
+\emph{effet}, pas sur sa forme.}
+
+\subsection{Lacunes identifiées}
+(1) Les défenses statistiques ne voient pas le retournement d'étiquettes ;
+(2) les défenses par la confiance supposent un serveur central honnête, ce qui
+contredit l'objectif de décentralisation des ITS ; (3) dans les architectures
+FL-blockchain, la chaîne ne participe jamais à la défense. Notre méthode se
+place à l'intersection de ces trois lacunes.
+
+% =====================================================================
+\part*{Partie II -- L'application}
+\addcontentsline{toc}{part}{Partie II -- L'application}
+% =====================================================================
+
+\section{La méthode proposée}\label{sec:methode}
+
+\subsection{Architecture}
+Le système comprend 10 véhicules, un consortium de 3 RSU et une blockchain
+(figure~\ref{fig:archi}). Les RSU appartiennent à l'opérateur routier, qui
+connaît ses propres panneaux : chacune détient donc un petit jeu de
+validation propre (20 images par classe, soit 860 images, retirées de
+l'ensemble d'entraînement). Elles jouent deux rôles : \emph{juges} (elles notent
+les mises à jour) et \emph{validateurs} (elles vérifient et signent les blocs).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small, node distance=8mm,
+  box/.style={draw=bleu, rounded corners=3pt, fill=white, align=center,
+              minimum height=13mm, text width=26mm, line width=0.8pt},
+  hl/.style={box, fill=bleuclair},
+  arr/.style={-{Stealth[length=2.6mm]}, line width=0.9pt, color=bleu!80!black}]
+  \node[box] (veh) {\textbf{10 véhicules}\\entraînement local\\envoi de $\Delta_k$};
+  \node[hl, right=of veh, text width=30mm] (rsu) {\textbf{3 RSU}\\notes $q_{v,k}$\\médiane $s_k$};
+  \node[box, right=of rsu] (rep) {\textbf{Réputation}\\$R_k$ puis poids $\omega_k$};
+  \node[box, right=of rep] (bloc) {\textbf{Bloc $t$}\\recalculé et voté\\par les RSU};
+  \draw[arr] (veh) -- node[above]{\scriptsize $\Delta_k$} (rsu);
+  \draw[arr] (rsu) -- (rep);
+  \draw[arr] (rep) -- (bloc);
+  \draw[arr] (bloc.south) -- ++(0,-6mm) -| node[pos=0.25, below]{\scriptsize nouveau modèle $w^{(t+1)}$ validé} (veh.south);
+\end{tikzpicture}
+\caption{Architecture et déroulement d'un tour.}
+\label{fig:archi}
+\end{figure}
+
+\subsection{Les étapes d'un tour}
+Pour faire comprendre la méthode, on peut reprendre l'image de la classe : les
+véhicules sont des élèves qui rendent une copie, les trois RSU sont des
+correcteurs qui ont le corrigé et dont on garde la note du milieu, la
+réputation est la confiance accordée à chaque élève, et la blockchain est le
+registre des notes, signé par les correcteurs.
+
+\subsubsection{Étape 0 : écrêtage}
+Chaque mise à jour est ramenée au plus à la norme médiane du tour :
+$\Delta_k \leftarrow \Delta_k \cdot \min\!\big(1, \mathrm{med}_j\|\Delta_j\| / \|\Delta_k\|\big)$.
+Une mise à jour énorme ne peut plus dominer la moyenne. L'opération est
+déterministe : chaque RSU peut la refaire.
+
+\subsubsection{Étape 1 : note par influence (\enquote{et sans lui ?})}
+Chaque RSU $v$ calcule la perte de validation $L_v$ de l'agrégat des véhicules
+de confiance, avec et sans le véhicule $k$ (\emph{leave-one-out}) :
+\begin{equation}
+  u_{v,k} = L_v(\text{agrégat sans } k) - L_v(\text{agrégat}),\qquad
+  z_{v,k} = \frac{u_{v,k}}{\mathrm{med}_j |u_{v,j}|},\qquad
+  q_{v,k} = \sigma(3\,z_{v,k}).
+\end{equation}
+Si retirer $k$ fait monter la perte ($u>0$), $k$ aidait : sa note est proche
+de 1. Si retirer $k$ fait baisser la perte ($u<0$), $k$ nuisait : sa note est
+proche de 0. La note retenue est la médiane des trois RSU,
+$s_k = \mathrm{med}(q_{0,k}, q_{1,k}, q_{2,k})$ : une RSU compromise ne peut
+pas la fausser seule. Pour un véhicule déjà exclu, on mesure au contraire ce que
+son \emph{ajout} ferait perdre.
+
+\subsubsection{Étape 2 : réputation asymétrique}
+\begin{equation}
+  R_k \leftarrow \lambda R_k + (1-\lambda)\,s_k, \qquad
+  \lambda = \begin{cases} 0{,}9 & \text{si } s_k \ge R_k \text{ (gain lent)}\\
+  0{,}5 & \text{sinon (perte rapide)} \end{cases}, \qquad R_k^{(0)} = 0{,}5 .
+\end{equation}
+Un tricheur perd la moitié de l'écart en un tour, mais il lui faut une dizaine de
+bons tours pour remonter : un attaquant \enquote{dormant} perd vite la confiance
+accumulée.
+
+\subsubsection{Étape 3 : poids d'agrégation}
+\begin{equation}
+  \omega_k \propto n_k \cdot R_k^{\gamma} \cdot s_k \cdot \mathbb{1}[R_k \ge \theta],
+  \qquad \gamma = 2,\ \theta = 0{,}2,
+  \qquad w^{(t+1)} = w^{(t)} + \sum_k \omega_k \Delta_k .
+\end{equation}
+Les quatre facteurs ont chacun un rôle : la quantité de données (comme
+FedAvg), l'historique (la réputation, au carré pour accentuer les écarts), le
+comportement du tour courant (réaction immédiate, avant même que $R$ ne
+chute) et l'exclusion sous le seuil.
+
+\subsubsection{Étape 4 : bloc vérifiable}
+Les notes des trois RSU, la note médiane, la réputation, le poids, les exclus et
+l'empreinte du nouveau modèle sont écrits dans le bloc du tour. Avant de le
+signer, chaque RSU recalcule médianes, réputations et poids à partir du bloc
+précédent ; un écart supérieur à $10^{-3}$ entraîne un rejet. Un agrégateur qui
+gonflerait le poids d'un complice est donc démasqué.
+
+\section{Implémentation}\label{sec:impl}
+
+\subsection{Organisation du code}
+L'application est écrite en Python 3.12 avec PyTorch (CPU) et Streamlit. Le
+cœur est le paquet \texttt{fl\_its} (838 lignes) ; trois scripts l'entourent
+(tableau~\ref{tab:code}).
+
+\begin{table}[H]
+\centering\small
+\caption{Les fichiers de l'application et leur rôle.}
+\label{tab:code}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\textrm{\textbf{Fichier}} & \textbf{Rôle} \\
+\midrule
+fl\_its/data.py & Chargement de GTSRB, mise en cache 32$\times$32, découpage IID ou Dirichlet entre véhicules \\
+fl\_its/model.py & Réseau convolutif, évaluation, conversion poids $\leftrightarrow$ vecteur \\
+fl\_its/client.py & Le véhicule : entraînement local et les quatre attaques \\
+fl\_its/aggregation.py & FedAvg, médiane, moyenne tronquée, Krum, FLTrust \\
+fl\_its/reputation.py & \textbf{La méthode proposée} : RSU, notes, réputation, poids, \texttt{check\_block} \\
+fl\_its/blockchain.py & Blocs, preuve de travail, vote des validateurs, vérification de la chaîne \\
+fl\_its/server.py & Boucle fédérée : un tour = entraînement, agrégation, métriques, bloc \\
+run\_research.py & Campagne d'expériences en parallèle, reprenable après interruption \\
+research\_report.py & Tableaux et figures du rapport (en français) \\
+dashboard.py & Tableau de bord Streamlit de démonstration \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Les données et le modèle}
+\textbf{GTSRB}~\cite{stallkamp} contient 43 classes de panneaux allemands,
+environ 39\,000 images d'entraînement et 12\,630 de test. Les images sont
+redimensionnées en 32$\times$32 et normalisées une seule fois, puis mises en
+cache. Les 3$\times$860 images des RSU sont d'abord retirées de l'ensemble
+d'entraînement, puis le reste est réparti entre les 10 véhicules :
+\begin{itemize}
+  \item \textbf{IID} : chaque véhicule reçoit une part aléatoire, donc tous voient
+  les mêmes types de panneaux ;
+  \item \textbf{non-IID} : pour chaque classe, les proportions par véhicule sont
+  tirées selon une loi de Dirichlet de paramètre $\alpha = 0{,}3$~\cite{hsu}.
+  Chaque véhicule voit surtout les panneaux de \enquote{ses} trajets, comme une
+  voiture qui roule en ville et une autre sur autoroute.
+\end{itemize}
+Le \textbf{modèle} est un petit réseau convolutif de 193\,000 paramètres (0,77~Mo) :
+trois blocs convolution--normalisation--ReLU--max-pooling (32, 64 et 64
+filtres), puis deux couches denses (128 neurones, dropout 0,3, 43 sorties).
+Nous utilisons la normalisation par groupe (\emph{GroupNorm}) et non par lots :
+les statistiques de la normalisation par lots se moyennent mal entre véhicules
+non-IID.
+
+\subsection{Le véhicule et les attaques}
+La classe \texttt{Vehicle} reçoit le modèle global, l'entraîne une époque sur ses
+images (Adam, taux $10^{-3}$, lots de 32) et renvoie $\Delta_k$ sous forme de
+vecteur, accompagné de son empreinte SHA-256. Les attaquants sont les $m$
+premiers véhicules (\texttt{vehicle-0} à \texttt{vehicle-}$(m-1)$) ; la défense
+ne connaît évidemment pas leur identité. Quatre attaques sont implémentées :
+
+\begin{table}[H]
+\centering\small
+\caption{Les quatre attaques implémentées dans \texttt{client.py}.}
+\label{tab:attaques}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\textbf{Attaque} & \textbf{Ce que fait le véhicule malveillant} & \textbf{Difficulté à détecter} \\
+\midrule
+Retournement & chaque étiquette $y$ devient $42-y$, puis entraînement normal & élevée (plausible) \\
+Ciblée 30$\to$80 & seules les \enquote{Limitation 30} deviennent \enquote{Limitation 80} & élevée (discrète) \\
+Dormante & honnête jusqu'au tour 8, puis retournement & élevée (confiance acquise) \\
+Bruit & envoie un vecteur aléatoire 5 fois plus grand que sa vraie mise à jour & faible (aberrant) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Les règles d'agrégation de référence}
+\texttt{aggregation.py} implémente les cinq règles comparées : FedAvg
+(équation~\ref{eq:fedavg}) ; la médiane coordonnée par coordonnée ; la moyenne
+tronquée (20\pc{} retirés de chaque côté) ; Krum (la mise à jour dont la somme
+des distances aux $n-f-2$ plus proches voisines est minimale) ; et FLTrust, où
+le serveur entraîne une époque sur le jeu propre de la première RSU, pondère
+chaque véhicule par $\max(0,\cos(\Delta_k, \Delta_0))$ et ramène chaque mise à
+jour à la norme de la référence. FLTrust utilise donc les mêmes données propres
+que notre méthode, ce qui rend la comparaison équitable.
+
+\subsection{La méthode de réputation}
+La classe \texttt{ReputationAggregator} applique les étapes de la
+section~\ref{sec:methode} (algorithme~\ref{alg:rep}). Pour gagner du temps, les
+jeux des trois RSU sont évalués en une seule passe puis séparés. Un point
+d'implémentation nous a coûté un bug : l'agrégateur doit calculer
+\emph{exactement} à partir des valeurs arrondies qu'il publie (4 décimales).
+Sinon, un arrondi peut faire basculer une exclusion au seuil $\theta$, et les
+RSU, qui recalculent à partir du bloc, rejettent un bloc honnête.
+
+\begin{algorithm}[H]
+\caption{Un tour d'agrégation par réputation (\texttt{aggregate})}
+\label{alg:rep}
+\small
+\begin{algorithmic}[1]
+\Require modèle global $w$, mises à jour $\{\Delta_k\}$, tailles $\{n_k\}$, réputations $\{R_k\}$
+\State $\Delta_k \gets \Delta_k \cdot \min(1, \mathrm{med}\|\Delta\| / \|\Delta_k\|)$ \Comment{écrêtage}
+\State $T \gets \{k : R_k \ge \theta\}$ \Comment{véhicules de confiance}
+\For{chaque RSU $v$}
+  \State $L^\ast \gets L_v(w + \mathrm{moy}_{n}(\Delta_T))$
+  \For{chaque véhicule $k$}
+    \State $u_{v,k} \gets L_v(w + \mathrm{moy}_{n}(\Delta_{T\setminus k})) - L^\ast$ \Comment{ou effet de l'ajout si $k\notin T$}
+  \EndFor
+  \State $q_{v,k} \gets \sigma\big(3\,u_{v,k} / \mathrm{med}_j|u_{v,j}|\big)$
+\EndFor
+\State $s_k \gets \mathrm{med}_v\, q_{v,k}$ ; \quad $R_k \gets \lambda R_k + (1-\lambda) s_k$ \Comment{arrondis à $10^{-4}$}
+\State $\omega_k \gets n_k R_k^2 s_k \mathbb{1}[R_k\ge\theta] \,/\, \sum_j(\cdot)$
+\State \Return $w + \sum_k \omega_k \Delta_k$, et le contenu du bloc $(q, s, R, \omega, \text{exclus})$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{La blockchain}
+\texttt{blockchain.py} implémente un registre minimal. Chaque bloc contient
+l'index, le tour, les empreintes des mises à jour, l'empreinte et la précision du
+modèle global, l'empreinte du bloc précédent, la liste des RSU qui l'ont validé,
+un \emph{nonce} et la section réputation. Son empreinte est le SHA-256 de ce
+contenu ; le bloc est scellé par une petite preuve de travail (l'empreinte doit
+commencer par trois zéros). Un bloc n'est ajouté que si une majorité de RSU
+l'approuve. Chaque RSU vérifie que les empreintes des mises à jour
+correspondent, puis exécute \texttt{check\_block}, qui recalcule les médianes,
+les réputations et les poids. Voici un extrait réel d'un bloc (tour 4,
+retournement 30\pc{}, IID) :
+
+\begin{lstlisting}
+"round": 4, "validators": ["RSU-0", "RSU-1", "RSU-2"], "nonce": 4514,
+"prev_hash": "000eceee9af1...", "hash": "0001e41d7fe0...",
+"reputation": {
+  "scores":     {"vehicle-0": [0.0055, 0.0062, 0.0067], "vehicle-3": [0.8815, 0.8805, 0.8722], ...},
+  "score":      {"vehicle-0": 0.0062, "vehicle-3": 0.8805, ...},
+  "reputation": {"vehicle-0": 0.157,  "vehicle-3": 0.2647, ...},
+  "weights":    {"vehicle-0": 0.0,    "vehicle-3": 0.033303, ...},
+  "excluded":   ["vehicle-0", "vehicle-1", "vehicle-2"] }
+\end{lstlisting}
+
+On y lit le fonctionnement de la méthode : les trois RSU donnent presque la même
+note très basse à l'attaquant \texttt{vehicle-0}, sa réputation est passée sous
+le seuil 0,2 et son poids est nul. La fonction \texttt{verify} parcourt la chaîne
+et signale un contenu modifié, une preuve de travail invalide ou un lien rompu.
+Dans un vrai consortium de RSU, la preuve de travail serait remplacée par un
+consensus PBFT~\cite{pbft}.
+
+\subsection{La boucle fédérée et la campagne}
+\texttt{run\_federated} (\texttt{server.py}) prépare les jeux des RSU et les
+données des véhicules, puis répète pour chaque tour : entraînement local des 10
+véhicules, agrégation selon la règle choisie, évaluation (précision, perte,
+taux de réussite de l'attaque 30$\to$80), création et vote du bloc. L'historique
+complet (poids, réputations, exclus, temps) est sauvegardé en JSON.
+
+\texttt{run\_research.py} définit le plan d'expériences (57 configurations) et
+les exécute en parallèle (3 processus). Chaque résultat est un fichier
+\texttt{runs/<expérience>\_\_s<graine>.json} ; la campagne peut donc être
+interrompue et reprise. Pour la graine 0, le registre et le modèle final sont
+aussi sauvegardés, ce qui alimente le tableau de bord. \texttt{research\_report.py}
+agrège les graines (moyenne $\pm$ écart-type) et produit les figures.
+
+\section{Protocole expérimental}\label{sec:protocole}
+
+Notre processeur met 25 à 40~s par tour sur toutes les données. Pour tenir une
+centaine d'exécutions, la campagne utilise un protocole réduit
+(tableau~\ref{tab:proto}) ; trois modèles \enquote{vitrine} ont aussi été
+entraînés sur toutes les données pendant 20 tours.
+
+\begin{table}[H]
+\centering\small
+\caption{Protocole expérimental.}
+\label{tab:proto}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Élément} & \textbf{Configuration} \\
+\midrule
+Véhicules, RSU & 10 véhicules ; 3 RSU de 860 images propres chacune \\
+Données & 15\,000 images d'entraînement partagées par les véhicules ; IID ou Dirichlet $\alpha=0{,}3$ \\
+Entraînement & 15 tours, 1 époque locale, Adam $10^{-3}$, lots de 32 \\
+Évaluation & jeu de test complet (12\,630 images) en fin d'entraînement \\
+Règles comparées & FedAvg, médiane, moyenne tronquée, Krum, FLTrust, réputation \\
+Scénarios & sans attaque ; retournement 10 à 40\pc{} ; ciblée 30\pc{} ; dormante 30\pc{} ; bruit 20\pc{} ; une RSU compromise \\
+Mesures & précision, précision équilibrée, taux 30$\to$80, attaquants exclus et tour, honnêtes exclus, temps \\
+Graines & 3 pour le scénario principal, 1 à 2 pour les autres \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Remarque.} Les règles de référence sont moyennées sur leurs graines.
+La version finale de la méthode de réputation n'a pour l'instant tourné que sur
+la graine~0 (18 exécutions restent à terminer) : ses chiffres sont donc donnés
+sans écart-type et doivent être lus avec prudence.
+
+\section{Résultats}\label{sec:resultats}
+
+\subsection{Précision sous attaque}
+\begin{table}[H]
+\centering\small
+\caption{Précision finale sur le test GTSRB (\%), moyenne $\pm$ écart-type sur les graines.
+Réputation : graine 0. En gras, le meilleur résultat sous attaque.}
+\label{tab:main}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Sans attaque}} & \multicolumn{2}{c}{\textbf{Retournement 30\,\%}} & \textbf{Ciblée} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Agrégation} & IID & non-IID & IID & non-IID & taux 30$\to$80 \\
+\midrule
+FedAvg            & 88,4 $\pm$ 1,8 & 86,4 $\pm$ 1,9 & 73,0 $\pm$ 3,2 & 80,2 $\pm$ 3,2 & 2,9 \\
+Médiane           & --             & 71,1 $\pm$ 3,3 & 72,4 $\pm$ 2,3 & 62,0 $\pm$ 4,6 & 0,8 \\
+Moyenne tronquée  & --             & --             & 75,0 $\pm$ 2,5 & 72,0 $\pm$ 3,2 & -- \\
+Krum              & --             & 32,5 $\pm$ 3,2 & 78,3 $\pm$ 1,9 & 16,5 $\pm$ 13,2 & -- \\
+FLTrust           & --             & 80,0 $\pm$ 3,7 & \textbf{84,3} $\pm$ 2,7 & 78,5 $\pm$ 3,5 & 3,2 \\
+\rowcolor{bleuclair}
+Réputation (proposée) & 85,6 & 78,1 & 83,0 & 78,7 & \textbf{0,0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/r1_precision_par_scenario.png}
+\caption{Précision finale par scénario et par règle d'agrégation (la méthode
+proposée en bleu).}
+\label{fig:r1}
+\end{figure}
+
+Le tableau~\ref{tab:main} et la figure~\ref{fig:r1} confirment l'expérience
+préliminaire : sous retournement d'étiquettes, la médiane et la moyenne tronquée
+ne font pas mieux que FedAvg en IID (72 à 75\pc{}), et font nettement pire en
+non-IID (62,0\pc{} pour la médiane). Krum s'effondre en non-IID (16,5\pc{}) : il
+ne garde qu'une mise à jour alors que les véhicules sont tous différents. La
+réputation atteint 83,0\pc{} en IID, au niveau de FLTrust, mais \emph{sans
+serveur central de confiance}, et 78,7\pc{} en non-IID, soit 16,7 points de plus
+que la médiane. Sur l'attaque ciblée, aucune \enquote{Limitation 30} n'est lue
+\enquote{80} avec la réputation. Le modèle vitrine (toutes les données,
+20 tours, non-IID) atteint 91,1\pc{}, contre 88,1\pc{} pour FedAvg et
+68,8\pc{} pour la médiane.
+
+Ce tableau montre aussi que FedAvg résiste mieux qu'attendu en non-IID
+(80,2\pc{}) : avec seulement 15 tours, le retournement ralentit l'apprentissage
+plus qu'il ne le détruit. L'avantage de la réputation grandit avec la
+proportion d'attaquants (section suivante).
+
+\subsection{Proportion d'attaquants}
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.52\linewidth}
+\includegraphics[width=\linewidth]{figures/r5_proportion_attaquants.png}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Attaq.} & \textbf{FedAvg} & \textbf{Médiane} & \textbf{Réput.} \\
+\midrule
+0  & 86,6 & --   & 85,6 \\
+1  & 83,7 & 82,0 & 83,4 \\
+2  & 76,7 & 75,6 & 85,6$^{*}$ \\
+3  & 68,8 & 69,2 & 83,0 \\
+4  & 59,1 & 62,6 & \textbf{84,2} \\
+\bottomrule
+\end{tabular}\\[3pt]
+{\footnotesize Retournement, IID, graine 0.\\$^{*}$ version sans écrêtage.}
+\end{minipage}
+\caption{Précision selon le nombre d'attaquants sur 10.}
+\label{fig:r5}
+\end{figure}
+FedAvg et la médiane perdent 7 à 8 points par attaquant supplémentaire. La
+réputation reste entre 83 et 86\pc{} : une fois exclus, les attaquants ne pèsent
+plus rien, et leur nombre ne change presque plus le résultat. À 40\pc{}
+d'attaquants, l'écart avec FedAvg est de 25 points.
+
+\subsection{Autres attaques et RSU compromise}
+\begin{itemize}
+  \item \textbf{Bruit (2 sur 10).} FedAvg tombe à 2,9\pc{} ; la médiane atteint
+  79,0\pc{}, FLTrust 84,4\pc{} et la réputation 86,7\pc{}. Sans l'écrêtage et le
+  facteur $s_k$ (version précédente de la méthode), la réputation tombait à
+  11,2\pc{} : les attaquants gardaient environ 5\pc{} du poids aux deux premiers
+  tours, ce qui suffisait à un bruit cinq fois plus grand pour détruire le modèle.
+  \item \textbf{Dormante (3 sur 10).} 85,7\pc{} contre 77,2\pc{} pour FedAvg :
+  l'asymétrie fait perdre vite la réputation accumulée.
+  \item \textbf{Une RSU sur trois inverse toutes ses notes.} 84,4\pc{}, contre
+  83,0\pc{} avec trois RSU honnêtes : la médiane sur les RSU absorbe la RSU
+  compromise.
+\end{itemize}
+
+\subsection{Détection des attaquants}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/r7_reputation_noniid.png}
+\caption{Réputation des 10 véhicules au fil des tours (retournement 30\pc{},
+non-IID). Attaquants en rouge, seuil $\theta$ en pointillé.}
+\label{fig:r7}
+\end{figure}
+En IID, les trois attaquants passent sous le seuil au tour 4 et leur poids final
+est nul ; avec toutes les données, dès le tour 2. En non-IID
+(figure~\ref{fig:r7}), deux attaquants sont exclus au tour 3 et n'en reviennent
+jamais, mais le troisième (\texttt{vehicle-0}) remonte et garde 9,9\pc{} du
+poids final : ses données retournées concernent sans doute des classes que les
+autres véhicules couvrent peu, si bien que son retrait ne fait pas baisser la
+perte des RSU.
+
+\subsection{Ablation}
+\begin{table}[H]
+\centering\small
+\caption{Ablation de la méthode (précision finale, \%).}
+\label{tab:ablation}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Scénario} & \textbf{Finale} & \textbf{Sans écrêtage ni $s_k$} & \textbf{Score par précision} \\
+\midrule
+Retournement 30\pc{}, IID      & 83,0 & 86,3 $\pm$ 3,4 & -- \\
+Retournement 30\pc{}, non-IID  & 78,7 & 86,5 $\pm$ 1,0 & 82,5 \\
+Sans attaque, non-IID          & 78,1 & 84,0 $\pm$ 3,7 & 83,9 \\
+Bruit 20\pc{}, IID             & \textbf{86,7} & 11,2 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+Le tableau~\ref{tab:ablation} montre un compromis que nous n'avions pas anticipé.
+La version sans écrêtage ni facteur $s_k$ obtient de meilleurs résultats sur le
+retournement, mais s'effondre face au bruit ; la version finale est la seule
+robuste à toutes les attaques, au prix de quelques points. De même, le score par
+précision (notre premier design) fait mieux que l'influence en non-IID sur la
+graine 0. Ces deux constats restent à confirmer sur trois graines.
+
+\subsection{Le tableau de bord}
+\texttt{dashboard.py} est une application Streamlit en français, en six pages,
+qui lit directement les résultats, les registres et les modèles sauvegardés :
+\begin{enumerate}
+  \item \textbf{Présentation} : le problème, la méthode, le schéma d'architecture
+  et quatre chiffres clés comparés à FedAvg.
+  \item \textbf{Résultats} : barres par scénario, courbes d'apprentissage,
+  proportion d'attaquants, tableaux complets.
+  \item \textbf{Réputation des véhicules} : courbes de réputation, carte des
+  poids, indicateurs de détection et notes des 3 RSU lues dans la chaîne.
+  \item \textbf{Blockchain} : le registre et deux démonstrations de fraude
+  (figure~\ref{fig:demo}).
+  \item \textbf{Simulation en direct} : un FL réduit lancé devant le public
+  (agrégation, attaque, nombre d'attaquants, répartition, tours, $\gamma$).
+  \item \textbf{Prédictions} : deux modèles finaux face aux mêmes panneaux
+  (médiane 68,8\pc{} contre réputation 91,1\pc{}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/d_blockchain_demo2.png}
+\caption{Démonstration 2 du tableau de bord : un agrégateur malhonnête donne un
+poids de 0,5 à l'attaquant \texttt{vehicle-0} ; les trois RSU recalculent le
+bloc (poids attendu 0,0425) et le rejettent.}
+\label{fig:demo}
+\end{figure}
+
+\section{Limites}\label{sec:limites}
+\begin{itemize}
+  \item \textbf{Exclusions à tort.} Sans attaque en IID, 7 véhicules honnêtes
+  sur 10 sont exclus au moins un tour (31\pc{} des tours-véhicules). La note est
+  relative ($z$ est divisé par l'influence médiane), donc il y a toujours des
+  véhicules \enquote{en dessous}, même quand tous sont honnêtes.
+  \item \textbf{Coût sans attaque.} En non-IID, 78,1\pc{} contre 86,4\pc{} pour
+  FedAvg.
+  \item \textbf{Démarrage à froid.} Aux premiers tours, le modèle est presque
+  aléatoire et les influences sont bruitées.
+  \item \textbf{Coût de calcul.} Le leave-one-out demande une évaluation par
+  véhicule et par RSU : 8~s par tour contre 0,6~s pour FLTrust et 0,02~s pour la
+  médiane.
+  \item \textbf{Validité.} Une seule graine pour la version finale, un seul jeu
+  de données, une simulation sur une machine et des attaques non adaptatives.
+\end{itemize}
+
+% =====================================================================
+\section*{Conclusion et perspectives}
+\addcontentsline{toc}{section}{Conclusion et perspectives}
+% =====================================================================
+La réponse à notre question de recherche est \emph{oui, avec des réserves}. Une
+réputation calculée par trois RSU et vérifiée sur la chaîne défend
+l'apprentissage fédéré contre le retournement d'étiquettes là où la médiane
+échoue (78,7\pc{} contre 62,0\pc{} en non-IID), reste stable quand la proportion
+d'attaquants augmente (84,2\pc{} contre 59,1\pc{} à 40\pc{}), résiste au bruit, à
+l'attaque ciblée, à l'attaque dormante et à une RSU compromise. Surtout, la
+blockchain n'est plus un simple registre : elle permet aux RSU de rejeter une
+agrégation frauduleuse. Le prix à payer est un taux d'exclusions à tort élevé,
+une perte de précision sans attaque en non-IID et un coût de calcul important.
+
+Les perspectives répondent à ces limites : une période d'échauffement sans
+exclusion et une note absolue plutôt que relative ; un leave-one-out sur un
+sous-échantillon des RSU ; un consensus PBFT entre RSU ; des attaques
+adaptatives qui connaissent la règle et cherchent à rester juste au-dessus du
+seuil ; et la fin de la campagne sur trois graines.
+
+% =====================================================================
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+
+\bibitem{zhang} R.~Zhang, H.~Wang, B.~Li, X.~Cheng et L.~Yang,
+  \enquote{A Survey on Federated Learning in Intelligent Transportation
+  Systems}, arXiv:2403.07444, 2024.
+
+\bibitem{mcmahan} H.~B. McMahan, E.~Moore, D.~Ramage, S.~Hampson et
+  B.~Agüera y~Arcas, \enquote{Communication-Efficient Learning of Deep
+  Networks from Decentralized Data}, \emph{AISTATS}, 2017.
+
+\bibitem{stallkamp} J.~Stallkamp, M.~Schlipsing, J.~Salmen et C.~Igel,
+  \enquote{Man vs. Computer: Benchmarking Machine Learning Algorithms for
+  Traffic Sign Recognition}, \emph{Neural Networks}, vol.~32, 2012.
+
+\bibitem{tolpegin} V.~Tolpegin, S.~Truex, M.~E. Gursoy et L.~Liu,
+  \enquote{Data Poisoning Attacks Against Federated Learning Systems},
+  \emph{ESORICS}, 2020.
+
+\bibitem{fang} M.~Fang, X.~Cao, J.~Jia et N.~Gong, \enquote{Local Model
+  Poisoning Attacks to Byzantine-Robust Federated Learning}, \emph{USENIX
+  Security}, 2020.
+
+\bibitem{bagdasaryan} E.~Bagdasaryan, A.~Veit, Y.~Hua, D.~Estrin et
+  V.~Shmatikov, \enquote{How To Backdoor Federated Learning}, \emph{AISTATS},
+  2020.
+
+\bibitem{yin} D.~Yin, Y.~Chen, K.~Ramchandran et P.~Bartlett,
+  \enquote{Byzantine-Robust Distributed Learning: Towards Optimal
+  Statistical Rates}, \emph{ICML}, 2018.
+
+\bibitem{krum} P.~Blanchard, E.~M. El~Mhamdi, R.~Guerraoui et J.~Stainer,
+  \enquote{Machine Learning with Adversaries: Byzantine Tolerant Gradient
+  Descent}, \emph{NeurIPS}, 2017.
+
+\bibitem{fltrust} X.~Cao, M.~Fang, J.~Liu et N.~Z. Gong, \enquote{FLTrust:
+  Byzantine-robust Federated Learning via Trust Bootstrapping}, \emph{NDSS},
+  2021.
+
+\bibitem{kang2019} J.~Kang, Z.~Xiong, D.~Niyato, S.~Xie et J.~Zhang,
+  \enquote{Incentive Mechanism for Reliable Federated Learning: A Joint
+  Optimization Approach to Combining Reputation and Contract Theory},
+  \emph{IEEE Internet of Things Journal}, vol.~6, no.~6, 2019.
+
+\bibitem{mun} H.~Mun, K.~Han, H.~K. Yeun, E.~Damiani et D.~Puthal,
+  \enquote{Emerging Blockchain and Reputation Management in Federated
+  Learning: Enhanced Security and Reliability for Internet of Vehicles
+  (IoV)}, \emph{IEEE Trans. Vehicular Technology}, vol.~74, no.~2, 2025.
+
+\bibitem{blockfl} H.~Kim, J.~Park, M.~Bennis et S.-L. Kim,
+  \enquote{Blockchained On-Device Federated Learning}, \emph{IEEE
+  Communications Letters}, vol.~24, no.~6, 2020.
+
+\bibitem{pokhrel} S.~R. Pokhrel et J.~Choi, \enquote{Federated Learning With
+  Blockchain for Autonomous Vehicles: Analysis and Design Challenges},
+  \emph{IEEE Trans. Communications}, vol.~68, no.~8, 2020.
+
+\bibitem{lu} Y.~Lu, X.~Huang, K.~Zhang, S.~Maharjan et Y.~Zhang,
+  \enquote{Blockchain Empowered Asynchronous Federated Learning for Secure
+  Data Sharing in Internet of Vehicles}, \emph{IEEE Trans. Vehicular
+  Technology}, vol.~69, no.~4, 2020.
+
+\bibitem{dlg} L.~Zhu, Z.~Liu et S.~Han, \enquote{Deep Leakage from
+  Gradients}, \emph{NeurIPS}, 2019.
+
+\bibitem{hsu} T.-M.~H. Hsu, H.~Qi et M.~Brown, \enquote{Measuring the
+  Effects of Non-Identical Data Distribution for Federated Visual
+  Classification}, \emph{NeurIPS Workshop on Federated Learning}, 2019.
+
+\bibitem{pbft} M.~Castro et B.~Liskov, \enquote{Practical Byzantine Fault
+  Tolerance}, \emph{USENIX OSDI}, 1999.
+
+\end{thebibliography}
+
+\end{document}

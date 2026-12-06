@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Sans attaque}} & \multicolumn{2}{c}{\textbf{Retournement 30\,\%}} & \multicolumn{2}{c}{\textbf{Ciblée 30$\to$80, IID}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Agrégation} & IID & non-IID & IID & non-IID & précision & réussite \\
+\midrule
+FedAvg & 86{,}6 & 84{,}6 & 68{,}8 & 76{,}3 & \textbf{85{,}6} & 3{,}6 \\
+Médiane & -- & 67{,}8 & 69{,}2 & 55{,}4 & 83{,}0 & 0{,}1 \\
+Moyenne tronquée & -- & -- & 71{,}9 & 68{,}2 & -- & -- \\
+Krum & -- & 29{,}3 & 79{,}4 & 3{,}8 & -- & -- \\
+FLTrust & -- & 76{,}3 & \textbf{83{,}4} & 75{,}6 & 82{,}8 & 1{,}9 \\
+\rowcolor{bleuclair}
+Réputation (proposée) & 85{,}6 & 78{,}1 & 83{,}0 & \textbf{78{,}7} & 84{,}8 & \textbf{0{,}0} \\
+\midrule
+\textit{graines} & \textit{1} & \textit{1} & \textit{1} & \textit{1} & \textit{1} & \textit{1} \\
+\bottomrule
+\end{tabular}

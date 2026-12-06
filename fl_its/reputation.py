@@ -203,14 +203,14 @@ def check_block(prev_reps: dict, info: dict, sizes: dict, cfg: ReputationConfig,
     for n in names:
         s = torch.tensor(info["scores"][n]).median().item()
         if abs(s - info["score"][n]) > tol:
-            return False, f"{n}: median score does not match the RSU scores"
+            return False, f"{n} : le score médian ne correspond pas aux scores des RSU"
         r = round(ReputationAggregator.update_reputation(prev_reps.get(n, cfg.r0), info["score"][n], cfg), 4)
         if abs(r - info["reputation"][n]) > tol:
-            return False, f"{n}: reputation {info['reputation'][n]} should be {r:.4f}"
+            return False, f"{n} : réputation {info['reputation'][n]} au lieu de {r:.4f}"
         reps.append(r)
     w = ReputationAggregator.weights_from(reps, [sizes[n] for n in names], cfg,
                                           [info["score"][n] for n in names]) or [0.0] * len(names)
     for n, wi in zip(names, w):
         if abs(wi - info["weights"][n]) > tol:
-            return False, f"{n}: weight {info['weights'][n]} should be {wi:.4f}"
-    return True, "scores, reputations and weights recomputed: consistent"
+            return False, f"{n} : poids {info['weights'][n]} au lieu de {wi:.4f}"
+    return True, "scores, réputations et poids recalculés : cohérents"

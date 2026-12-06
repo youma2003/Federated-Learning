@@ -74,12 +74,12 @@ class Ledger:
         prefix = "0" * self.difficulty
         for i, b in enumerate(self.chain):
             if b.hash != b.compute_hash():
-                return False, f"block {i}: content was modified (hash mismatch)"
+                return False, f"bloc {i} : contenu modifié (l'empreinte ne correspond plus)"
             if not b.hash.startswith(prefix):
-                return False, f"block {i}: invalid proof-of-work"
+                return False, f"bloc {i} : preuve de travail invalide"
             if i > 0 and b.prev_hash != self.chain[i - 1].hash:
-                return False, f"block {i}: broken link to previous block"
-        return True, f"chain valid ({len(self.chain)} blocks)"
+                return False, f"bloc {i} : lien rompu avec le bloc précédent"
+        return True, f"chaîne valide ({len(self.chain)} blocs)"
 
     def to_json(self, path):
         with open(path, "w") as f:
